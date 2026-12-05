@@ -1,0 +1,3009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dailywork</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Arabic', 'sans-serif'],
+                        urdu: ['Noto Sans Arabic', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#071928',
+                            900: '#0B253A',
+                            800: '#123552',
+                            700: '#1B496E',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --app-scale: 1;
+        }
+        body {
+            background-color: #EEF2F6;
+            color: #0F172A;
+            font-size: calc(16px * var(--app-scale));
+        }
+        .scale-text-sm { font-size: calc(0.875rem * var(--app-scale)); }
+        .scale-text-base { font-size: calc(1rem * var(--app-scale)); }
+        .scale-text-lg { font-size: calc(1.125rem * var(--app-scale)); }
+        .scale-text-xl { font-size: calc(1.35rem * var(--app-scale)); }
+        .urdu-text {
+            font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+            line-height: 1.75;
+        }
+        .status-print-table {
+            table-layout: fixed;
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .status-print-table th,
+        .status-print-table td {
+            word-break: break-word;
+            overflow-wrap: break-word;
+            white-space: normal;
+        }
+        .no-scrollbar::-webkit-scrollbar { height: 5px; }
+        .no-scrollbar::-webkit-scrollbar-track { background: #071928; }
+        .no-scrollbar::-webkit-scrollbar-thumb {
+            background: #284B68;
+            border-radius: 9999px;
+        }
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                color: #000000 !important;
+                font-size: 10pt !important;
+            }
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            .print-card {
+                box-shadow: none !important;
+                border: 1px solid #CBD5E1 !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+                margin-bottom: 10px !important;
+            }
+            .status-print-table {
+                table-layout: fixed !important;
+                width: 100% !important;
+                border-collapse: collapse !important;
+            }
+            .status-print-table th,
+            .status-print-table td {
+                padding: 6px 8px !important;
+                font-size: 10pt !important;
+                line-height: 1.45 !important;
+                word-break: break-word !important;
+                overflow-wrap: break-word !important;
+                white-space: normal !important;
+            }
+            .status-print-table tr {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-navy-950">
+
+    <!-- ===================================================================== -->
+    <!-- 0. PRE-LOGIN ABOUT SCREEN                                             -->
+    <!-- ===================================================================== -->
+    <div id="aboutScreen" class="min-h-screen bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 flex flex-col justify-between p-4 sm:p-6 lg:p-8">
+        <div class="max-w-5xl w-full mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
+            <div class="flex items-center gap-3.5">
+                <div class="brand-logo-slot w-12 h-12 rounded-2xl bg-gold-500 text-navy-950 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0 overflow-hidden">
+                    <i data-lucide="info" class="w-7 h-7 stroke-[2.5]"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-gold-500 text-navy-950 text-xs font-extrabold uppercase tracking-wider">About</span>
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Dailywork</h1>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Lehar Resort & Club • Official Daily Work & Operations Portal</p>
+                </div>
+            </div>
+
+            <button type="button" onclick="openLoginFromAbout()" class="self-start sm:self-auto inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gold-500 hover:bg-gold-600 text-navy-950 text-sm font-extrabold shadow-xl shadow-amber-500/20 transition active:scale-95">
+                <i data-lucide="log-in" class="w-4 h-4 stroke-[2.5]"></i>
+                <span>Login</span>
+            </button>
+        </div>
+
+        <div class="max-w-5xl w-full mx-auto my-8">
+            <div class="bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/20 space-y-6">
+                <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full">About & App Purpose</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-950 mt-2">ایپ بنانے کا مقصد (Purpose of Dailywork)</h2>
+                    </div>
+                    <span class="text-xs font-bold text-slate-500">Opening Target: <strong class="text-navy-900">31 Dec 2026</strong></span>
+                </div>
+
+                <div class="space-y-3 text-slate-800">
+                    <p dir="rtl" class="urdu-text text-base sm:text-lg font-semibold text-navy-950 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
+                        اس ایپ (Dailywork) کو بنانے کا مقصد روزانہ کے تمام شعبہ جات کے روزانہ کے کاموں، ٹاسک اسائنمنٹ، پیش رفت، ریمارکس اور رپورٹس کو ایک منظم اور شفاف نظام میں یکجا کرنا ہے تاکہ ہر ذمہ دار اپنے روزانہ کے اہداف وقت پر مکمل کر سکے اور قیادت کو ہر لمحہ درست اور تازہ ترین صورتحال میسر رہے۔
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Designed for <strong>Lehar Resort & Club</strong> to streamline daily department tasks, progress tracking, remarks, voice notes, and executive oversight ahead of the <strong>31 Dec 2026</strong> opening.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl bg-navy-900 text-white p-5 sm:p-6 border border-gold-500/40 shadow-lg space-y-4">
+                    <div class="flex items-center gap-3.5">
+                        <img id="aboutJahangirAvatar" src="https://placehold.co/160x160/0B253A/F59E0B?text=JM" alt="Mir Jahangir Khan Marri" class="w-14 h-14 rounded-2xl object-cover border-2 border-gold-400 shrink-0">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2 py-0.5 rounded bg-gold-500 text-navy-950 text-[10px] font-extrabold uppercase">Voice Message</span>
+                                <h3 class="text-base sm:text-lg font-extrabold text-white">Mir Jahangir Khan Marri</h3>
+                            </div>
+                            <p class="text-xs text-slate-300 mt-0.5">Chairman • App Purpose Voice Note</p>
+                        </div>
+                    </div>
+
+                    <div id="aboutVoicePlayerWrap" class="bg-navy-950/90 border border-white/10 rounded-2xl p-3.5">
+                        <audio id="aboutJahangirAudioPlayer" src="https://eqtgkswmmgxqzdpltsfz.supabase.co/storage/v1/object/public/audio/about.mp3" preload="metadata" controls class="w-full h-10"></audio>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-100">
+                    <p class="text-xs text-slate-500">Continue to profile selection & password login to access the daily work dashboard.</p>
+                    <button type="button" onclick="openLoginFromAbout()" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-extrabold shadow-lg transition">
+                        <span>Proceed to Login</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-gold-400"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-5xl w-full mx-auto text-center text-xs text-slate-400 border-t border-white/10 pt-4">
+            Daily Tasks • About & App Purpose • Official Operations System
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. LOGIN SCREEN                                                       -->
+    <!-- ===================================================================== -->
+    <div id="loginScreen" class="hidden min-h-screen bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 flex flex-col justify-between p-4 sm:p-6 lg:p-8">
+        <div class="max-w-6xl w-full mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
+            <div class="flex items-center gap-3.5">
+                <div class="brand-logo-slot w-12 h-12 rounded-2xl bg-gold-500 text-navy-950 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0 overflow-hidden">
+                    <i data-lucide="waves" class="w-7 h-7 stroke-[2.5]"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Dailywork</h1>
+                        <span id="loginSyncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            Connecting...
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Lehar Resort & Club • Staff & Executive Portal • Opening: <span class="text-gold-400 font-semibold">31 Dec 2026</span></p>
+                </div>
+            </div>
+            <button type="button" onclick="backToAboutScreen()" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 transition">
+                <i data-lucide="arrow-left" class="w-4 h-4 text-gold-400"></i>
+                <span>About</span>
+            </button>
+        </div>
+
+        <div class="max-w-6xl w-full mx-auto my-6 space-y-6">
+            <div class="text-center sm:text-left">
+                <h2 class="text-lg sm:text-xl font-bold text-white">Select Your Profile ID to Sign In</h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Click your name card below and enter the personal password provided by Resort Administration.</p>
+            </div>
+
+            <div>
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="px-2.5 py-0.5 rounded-md bg-gold-500 text-navy-950 text-xs font-extrabold uppercase tracking-wider">Executive Admins (Task Assignment, Edit & Full Oversight)</span>
+                </div>
+                <div id="loginAdminsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            </div>
+
+            <div>
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-slate-200 text-xs font-bold uppercase tracking-wider">Department Heads & Resort Staff</span>
+                </div>
+                <div id="loginStaffGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+            </div>
+        </div>
+
+        <div class="max-w-6xl w-full mx-auto text-center text-xs text-slate-400 border-t border-white/10 pt-4">
+            Lehar Resort & Club • Official Daily Work & Operations System • Supabase Real-Time Synchronized
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. PASSWORD PROMPT MODAL                                              -->
+    <!-- ===================================================================== -->
+    <div id="passwordModal" class="fixed inset-0 bg-navy-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-navy-800 bg-slate-100 px-2.5 py-1 rounded-lg">Secure ID Login</span>
+                <button type="button" onclick="closePasswordModal()" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-col items-center text-center mt-5">
+                <img id="loginModalAvatar" src="" alt="Profile" class="w-20 h-20 rounded-2xl object-cover border-4 border-gold-500 shadow-md">
+                <h3 id="loginModalName" class="text-xl font-extrabold text-navy-950 mt-3">User Name</h3>
+                <p id="loginModalDept" class="text-xs font-semibold text-slate-500 mt-0.5">Department</p>
+                <span id="loginModalBadge" class="mt-2 px-3 py-0.5 rounded-full text-[11px] font-bold">Role</span>
+            </div>
+
+            <form onsubmit="handlePasswordSubmit(event)" class="mt-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Enter Your Password</label>
+                    <div class="relative">
+                        <input type="password" id="loginPasswordInput" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-navy-800 focus:outline-none text-base font-bold tracking-wider pr-11">
+                        <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
+                            <i data-lucide="eye" id="passwordEyeIcon" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <p id="loginErrorMsg" class="hidden text-xs font-bold text-rose-600 mt-2 flex items-center gap-1">
+                        <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                        <span>Incorrect password. Please try again.</span>
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-2.5 pt-2">
+                    <button type="button" onclick="closePasswordModal()" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+                        Cancel
+                    </button>
+                    <button type="submit" id="loginSubmitBtn" class="flex-1 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold shadow-lg flex items-center justify-center gap-2 transition">
+                        <i data-lucide="log-in" class="w-4 h-4 text-gold-400"></i>
+                        <span>Sign In</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. MAIN WORKSPACE PORTAL                                              -->
+    <!-- ===================================================================== -->
+    <div id="mainAppScreen" class="hidden min-h-screen flex flex-col">
+        <div class="print-only hidden mb-5 border-b-2 border-slate-900 pb-3">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-2xl font-extrabold uppercase tracking-wide text-slate-900"> DAILYWORK — </h1>
+                    <p class="text-xs text-slate-600 font-semibold">Official Daily Work & Department Progress Sheet • Opening: 31 Dec 2026</p>
+                </div>
+                <div class="text-right text-xs">
+                    <p class="font-bold text-slate-900" id="printSheetDate">Date: 3 Dec 2026</p>
+                    <p class="text-slate-600" id="printSheetUser">Printed By: --</p>
+                </div>
+            </div>
+        </div>
+
+        <header class="bg-navy-900 text-white shadow-xl sticky top-0 z-30 no-print">
+            <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-3.5">
+                <div class="flex items-center justify-between gap-3.5">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="brand-logo-slot w-11 h-11 rounded-xl bg-gold-500 text-navy-950 flex items-center justify-center shadow-md shrink-0 overflow-hidden">
+                            <i data-lucide="waves" class="w-6 h-6 stroke-[2.5]"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h1 class="text-lg sm:text-xl font-extrabold text-white tracking-tight"> Dailywork</h1>
+                                <span id="headerSyncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    Supabase Synced
+                                </span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-300 mt-1">
+                                <span>Lehar Resort & Club</span>
+                                <span>•</span>
+                                <span class="inline-flex items-center gap-1.5">
+                                    Active User:
+                                    <img id="topBarUserAvatar" src="" alt="User" class="w-5 h-5 rounded-full object-cover border border-gold-400 inline">
+                                    <strong id="topBarUserName" class="text-gold-400 font-bold">--</strong>
+                                </span>
+                                <span class="hidden sm:inline">•</span>
+                                <span class="hidden sm:inline">Opening: <strong class="text-white">31 Dec 2026</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="toggleTopOptionsDrawer()" id="topOptionsDrawerBtn" class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-950 text-xs sm:text-sm font-extrabold shadow-md transition active:scale-95 shrink-0">
+                        <i data-lucide="menu" class="w-4 h-4 stroke-[2.5]"></i>
+                        <span>Menu & Options</span>
+                        <span id="drawerUnreadDot" class="hidden w-2.5 h-2.5 rounded-full bg-rose-600 ring-2 ring-white"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="departmentNavStrip" class="bg-navy-950 border-t border-white/10">
+                <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar" id="departmentTabsContainer"></div>
+            </div>
+        </header>
+
+        <!-- ===================================================================== -->
+        <!-- SLIDE-OUT TOP OPTIONS DRAWER (ALL HEADER CONTROLS INSIDE)            -->
+        <!-- ===================================================================== -->
+        <div id="topOptionsDrawerBackdrop" onclick="closeTopOptionsDrawer()" class="fixed inset-0 bg-navy-950/60 backdrop-blur-xs z-40 hidden no-print"></div>
+        <aside id="topOptionsDrawer" class="fixed top-0 right-0 h-full w-full max-w-sm bg-navy-900 text-white shadow-2xl border-l border-white/10 z-50 hidden flex flex-col justify-between no-print">
+            <div class="p-5 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="sliders-horizontal" class="w-5 h-5 text-gold-400"></i>
+                    <div>
+                        <h3 class="text-base font-extrabold text-white">Workspace Options</h3>
+                        <p class="text-[11px] text-slate-300">Alerts, Date, Print, Save & Admin Controls</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeTopOptionsDrawer()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-4 flex-1 text-xs">
+                <button type="button" onclick="closeTopOptionsDrawer(); toggleNotificationsDrawer();" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-navy-950/80 hover:bg-navy-800 text-slate-100 font-bold border border-white/10 transition">
+                    <span class="inline-flex items-center gap-2">
+                        <i data-lucide="bell" class="w-4 h-4 text-gold-400"></i>
+                        <span>Alerts & Reminders</span>
+                    </span>
+                    <span id="notifBadgeCount" class="hidden px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-extrabold">0</span>
+                </button>
+
+                <div class="bg-navy-950/80 p-3.5 rounded-xl border border-white/10 space-y-2">
+                    <div class="flex items-center gap-1.5 text-[11px] font-bold text-gold-400 uppercase tracking-wider">
+                        <i data-lucide="a-large-small" class="w-4 h-4"></i>
+                        <span>Text Size</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5 font-bold">
+                        <button type="button" onclick="setFontScale(1, this)" class="font-scale-btn px-2.5 py-2 rounded-lg bg-gold-500 text-navy-950 transition">Normal</button>
+                        <button type="button" onclick="setFontScale(1.12, this)" class="font-scale-btn px-2.5 py-2 rounded-lg bg-white/5 text-slate-300 hover:text-white transition">Large</button>
+                        <button type="button" onclick="setFontScale(1.25, this)" class="font-scale-btn px-2.5 py-2 rounded-lg bg-white/5 text-slate-300 hover:text-white transition">Extra Large</button>
+                    </div>
+                </div>
+
+                <div class="bg-navy-950/80 p-3.5 rounded-xl border border-white/10 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-gold-400 uppercase tracking-wider">
+                            <i data-lucide="calendar" class="w-4 h-4"></i>
+                            <span>Date Filter</span>
+                        </span>
+                        <div class="inline-flex items-center gap-1 bg-navy-900 p-1 rounded-lg border border-white/10">
+                            <button type="button" id="modeSingleDateBtn" onclick="setDateFilterMode('single')" class="px-2.5 py-1 rounded-md bg-gold-500 text-navy-950 font-extrabold transition">Day</button>
+                            <button type="button" id="modeRangeDateBtn" onclick="setDateFilterMode('range')" class="px-2.5 py-1 rounded-md text-slate-300 hover:text-white font-bold transition">From–To</button>
+                        </div>
+                    </div>
+
+                    <div id="singleDatePickerWrap" class="flex items-center gap-2 bg-navy-900 border border-white/15 rounded-xl px-3 py-2">
+                        <i data-lucide="calendar" class="w-4 h-4 text-gold-400"></i>
+                        <input type="date" id="activeDatePicker" onchange="handleDateChange(this.value)" class="w-full bg-transparent text-white text-xs sm:text-sm font-bold focus:outline-none [color-scheme:dark]">
+                    </div>
+
+                    <div id="rangeDatePickerWrap" class="hidden flex-col gap-2">
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <span class="block text-[10px] font-bold text-gold-400 mb-1">From</span>
+                                <input type="date" id="rangeStartPicker" onchange="handleDateRangeChange()" class="w-full bg-navy-900 border border-white/15 rounded-lg px-2 py-1.5 text-white text-xs font-bold focus:outline-none [color-scheme:dark]">
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-bold text-gold-400 mb-1">To</span>
+                                <input type="date" id="rangeEndPicker" onchange="handleDateRangeChange()" class="w-full bg-navy-900 border border-white/15 rounded-lg px-2 py-1.5 text-white text-xs font-bold focus:outline-none [color-scheme:dark]">
+                            </div>
+                        </div>
+                        <button type="button" onclick="applyDecFullRange()" class="w-full px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-gold-300 text-[11px] font-extrabold transition" title="1 Dec to 31 Dec">1–31 Dec</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-2.5">
+                    <button type="button" onclick="saveAllPendingTasks()" id="headerSaveBtn" class="w-full inline-flex items-center justify-between px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-md shadow-emerald-500/20 transition active:scale-95">
+                        <span class="inline-flex items-center gap-2">
+                            <i data-lucide="save" class="w-4 h-4"></i>
+                            <span>Save</span>
+                        </span>
+                        <span id="unsavedCountPill" class="hidden px-2 py-0.5 bg-navy-950 text-gold-400 rounded-full text-[11px] font-extrabold">0</span>
+                    </button>
+
+                    <button type="button" onclick="closeTopOptionsDrawer(); printDailySheet();" class="w-full inline-flex items-center gap-2.5 px-4 py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-950 text-xs sm:text-sm font-extrabold shadow-md shadow-amber-500/20 transition active:scale-95">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Print Sheet</span>
+                    </button>
+
+                    <button type="button" id="adminAddTaskBtn" onclick="closeTopOptionsDrawer(); openAddTaskModal();" class="hidden w-full inline-flex items-center gap-2.5 px-4 py-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs sm:text-sm font-extrabold shadow-md transition active:scale-95">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>+ Add Task</span>
+                    </button>
+
+                    <button type="button" id="adminManageStaffBtn" onclick="closeTopOptionsDrawer(); openManageStaffModal();" class="hidden w-full inline-flex items-center gap-2.5 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold border border-white/15 transition">
+                        <i data-lucide="users-round" class="w-4 h-4 text-gold-400"></i>
+                        <span>Staff & Photos</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-4 border-t border-white/10 bg-navy-950/60">
+                <button type="button" onclick="closeTopOptionsDrawer(); signOutUser();" id="signOutBtn" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-navy-800 hover:bg-rose-600 text-slate-200 hover:text-white text-xs sm:text-sm font-bold border border-white/10 transition">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <div id="notificationsPanel" class="hidden bg-white border-b border-slate-200 shadow-md no-print">
+            <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="bell-ring" class="w-4 h-4 text-gold-600"></i>
+                        <h3 class="text-sm font-extrabold text-navy-950">Task Alerts & Monthly Reminders</h3>
+                        <span class="text-xs text-slate-500">• Instant alerts when tasks are assigned + Daily reminders for active/month tasks</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="markAllNotificationsRead()" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Mark All Read</button>
+                        <button type="button" onclick="toggleNotificationsDrawer()" class="p-1 rounded-lg text-slate-400 hover:text-slate-700">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="notificationsListContainer" class="mt-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-64 overflow-y-auto"></div>
+            </div>
+        </div>
+
+        <div id="unsavedAlertBar" class="hidden bg-amber-100 border-b border-amber-300 px-4 py-2.5 no-print">
+            <div class="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-amber-950 font-semibold">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="info" class="w-4 h-4 text-amber-700 shrink-0"></i>
+                    <span>You updated tasks, remarks, or voice notes. Press the green <strong>Save</strong> button so Chairman Mir Jahangir Khan Marri & Hassan Marri can see your update!</span>
+                </div>
+                <button type="button" onclick="saveAllPendingTasks()" class="px-3.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">Save Changes Now</button>
+            </div>
+        </div>
+
+        <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+            <div id="workspaceContainer"></div>
+
+            <div class="print-only hidden mt-10 pt-6 border-t border-slate-400">
+                <div class="grid grid-cols-3 gap-8 text-center text-xs text-slate-800">
+                    <div>
+                        <div class="border-b border-slate-500 h-10 mb-1.5"></div>
+                        <p class="font-bold">Department In-Charge Signature</p>
+                    </div>
+                    <div>
+                        <div class="border-b border-slate-500 h-10 mb-1.5"></div>
+                        <p class="font-bold">Hassan Marri (Admin)</p>
+                    </div>
+                    <div>
+                        <div class="border-b border-slate-500 h-10 mb-1.5"></div>
+                        <p class="font-bold">Chairman Mir Jahangir Khan Marri</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3B. STATUS SHEET MODAL (TOTAL / COMPLETED / PENDING PRINTABLE)      -->
+    <!-- ===================================================================== -->
+    <div id="statusSheetModal" class="fixed inset-0 bg-navy-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-navy-900 text-white">
+                <div>
+                    <h3 id="statusSheetModalTitle" class="text-lg sm:text-xl font-extrabold">Tasks Sheet</h3>
+                    <p id="statusSheetModalSubtitle" class="text-xs text-slate-300 mt-0.5"></p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="printFilteredStatusSheet()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-950 text-xs sm:text-sm font-extrabold shadow transition">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Print Sheet</span>
+                    </button>
+                    <button type="button" onclick="closeStatusSheetModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="statusSheetBodyContainer" class="p-5 sm:p-6 overflow-y-auto flex-1 bg-slate-50"></div>
+
+            <div class="p-4 border-t border-slate-200 bg-white flex justify-end">
+                <button type="button" onclick="closeStatusSheetModal()" class="px-6 py-2.5 rounded-xl bg-navy-900 text-white text-sm font-bold">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. ADMIN MODAL: + ADD TASK                                            -->
+    <!-- ===================================================================== -->
+    <div id="addTaskModal" class="fixed inset-0 bg-navy-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <div>
+                    <h3 class="text-xl font-extrabold text-navy-950">Assign New Task</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Instant alert goes to staff + optional full-month schedule with reminders</p>
+                </div>
+                <button type="button" onclick="closeAddTaskModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleCreateNewTask(event)" class="space-y-4 mt-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Assign To Staff Member *</label>
+                    <select id="newTaskAssignee" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-navy-950 focus:outline-none focus:ring-2 focus:ring-navy-800"></select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Task Heading / Title (English or Urdu) *</label>
+                    <input type="text" id="newTaskTitle" required placeholder="e.g., Pool House Wiring & Generator Check" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-navy-800">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Location / Sub-Header (Optional)</label>
+                    <input type="text" id="newTaskLocation" placeholder="e.g., Pool House 1 & 2 / Main Gate / Kitchen" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Work Details & Instructions (Urdu / English) *</label>
+                    <textarea id="newTaskDescription" rows="3" required dir="auto" placeholder="تفصیل یا ہدایات لکھیں (English or Urdu)..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm urdu-text focus:outline-none focus:ring-2 focus:ring-navy-800"></textarea>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <label class="block text-xs font-extrabold text-navy-950 uppercase tracking-wider">Schedule & Reminder Mode</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold">
+                        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer">
+                            <input type="radio" name="newTaskScheduleMode" value="single" checked onchange="toggleScheduleModeUI()" class="accent-navy-900">
+                            <span>Selected Date Only</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-amber-300 cursor-pointer">
+                            <input type="radio" name="newTaskScheduleMode" value="month_dec" onchange="toggleScheduleModeUI()" class="accent-amber-600">
+                            <span>Full Month (2–30 Dec 2026)</span>
+                        </label>
+                    </div>
+
+                    <div id="singleDateFieldWrap" class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Assigned Date</label>
+                            <input type="date" id="newTaskDate" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-navy-800">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Target / Deadline Label</label>
+                            <input type="text" id="newTaskTargetLabel" value="Today • 6:00 PM" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-navy-800">
+                        </div>
+                    </div>
+
+                    <div id="monthScheduleInfo" class="hidden text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+                        <strong>Monthly Reminder Enabled:</strong> Task will be scheduled for <strong>2 Dec to 30 Dec 2026</strong> and shown in daily reminders until completed.
+                    </div>
+                </div>
+
+                <div class="pt-3 flex items-center justify-end gap-2.5 border-t border-slate-100">
+                    <button type="button" onclick="closeAddTaskModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">Cancel</button>
+                    <button type="submit" id="submitNewTaskBtn" class="px-6 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-extrabold shadow-lg flex items-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4 text-gold-400"></i>
+                        <span>Assign Task Now</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4B. ADMIN MODAL: EDIT TASK                                            -->
+    <!-- ===================================================================== -->
+    <div id="editTaskModal" class="fixed inset-0 bg-navy-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <div>
+                    <h3 class="text-xl font-extrabold text-navy-950">Edit Task</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Update task heading, location, instructions, or deadline</p>
+                </div>
+                <button type="button" onclick="closeEditTaskModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleUpdateTask(event)" class="space-y-4 mt-4">
+                <input type="hidden" id="editTaskId">
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Task Heading / Title (English or Urdu) *</label>
+                    <input type="text" id="editTaskTitle" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-navy-800">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Location / Sub-Header (Optional)</label>
+                    <input type="text" id="editTaskLocation" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Work Details & Instructions (Urdu / English) *</label>
+                    <textarea id="editTaskDescription" rows="3" required dir="auto" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm urdu-text focus:outline-none focus:ring-2 focus:ring-navy-800"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Target / Deadline Label</label>
+                    <input type="text" id="editTaskTargetLabel" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-navy-800">
+                </div>
+
+                <div class="pt-3 flex items-center justify-end gap-2.5 border-t border-slate-100">
+                    <button type="button" onclick="closeEditTaskModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">Cancel</button>
+                    <button type="submit" id="submitEditTaskBtn" class="px-6 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-extrabold shadow-lg flex items-center gap-2">
+                        <i data-lucide="save" class="w-4 h-4 text-gold-400"></i>
+                        <span>Save Changes</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 5. ADMIN MODAL: MANAGE STAFF (ADD / EDIT / DELETE / PHOTOS / PASS)    -->
+    <!-- ===================================================================== -->
+    <div id="manageStaffModal" class="fixed inset-0 bg-navy-950/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-navy-900 text-white">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
+                        <i data-lucide="shield" class="w-5 h-5 text-gold-400"></i>
+                        Admin Control: Add, Edit & Manage Staff
+                    </h3>
+                    <p class="text-xs text-slate-300 mt-0.5">Add new staff, edit name/department/designation/access, upload photos, or delete IDs</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="openStaffFormModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-950 text-xs sm:text-sm font-extrabold shadow transition active:scale-95">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        <span>+ Add Staff</span>
+                    </button>
+                    <button type="button" onclick="closeManageStaffModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-3 flex-1 bg-slate-50" id="adminStaffListContainer"></div>
+
+            <div class="p-4 border-t border-slate-200 bg-white flex justify-end">
+                <button type="button" onclick="closeManageStaffModal()" class="px-6 py-2.5 rounded-xl bg-navy-900 text-white text-sm font-bold">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 5B. ADMIN MODAL: ADD / EDIT STAFF FORM                                -->
+    <!-- ===================================================================== -->
+    <div id="staffFormModal" class="fixed inset-0 bg-navy-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <div>
+                    <h3 id="staffFormModalTitle" class="text-xl font-extrabold text-navy-950">+ Add New Staff</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Set Name, Department, Designation, Access Role & Login Password</p>
+                </div>
+                <button type="button" onclick="closeStaffFormModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleSaveStaffForm(event)" class="space-y-4 mt-4">
+                <input type="hidden" id="staffFormEditId">
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Full Name *</label>
+                        <input type="text" id="staffFormName" required placeholder="e.g., Tariq Mehmood" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-navy-800">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">ID # Label</label>
+                        <input type="text" id="staffFormNumber" placeholder="e.g., 10" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-navy-800">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Department *</label>
+                    <input type="text" id="staffFormDepartment" required placeholder="e.g., Security & Main Gate / Housekeeping / Store" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-navy-800">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Designation / Reporting To *</label>
+                    <input type="text" id="staffFormDesignation" required placeholder="e.g., Supervisor • Reports to Hassan Marri" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-navy-800">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Access Level *</label>
+                        <select id="staffFormAccess" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-navy-950 focus:outline-none focus:ring-2 focus:ring-navy-800">
+                            <option value="STAFF">Staff (Own Checklist Only)</option>
+                            <option value="ADMIN">Admin (Full Oversight & Task Assign)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Login Password *</label>
+                        <input type="text" id="staffFormPassword" required minlength="4" placeholder="e.g., tariq123" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-navy-800">
+                    </div>
+                </div>
+
+                <div class="pt-3 flex items-center justify-end gap-2.5 border-t border-slate-100">
+                    <button type="button" onclick="closeStaffFormModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold">Cancel</button>
+                    <button type="submit" id="submitStaffFormBtn" class="px-6 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-extrabold shadow-lg flex items-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400"></i>
+                        <span>Save Staff</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <input type="file" id="adminPhotoFileInput" accept="image/*" class="hidden">
+    <input type="file" id="staffVoiceFileInput" accept="audio/*" class="hidden">
+
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0 no-print"></div>
+
+    <script type="module">
+        import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+        const SUPABASE_URL = "https://eqtgkswmmgxqzdpltsfz.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_2mFdW40e3ZD_vYs9_0rRSg_JFm6fOep";
+        const ABOUT_VOICE_URL = "https://eqtgkswmmgxqzdpltsfz.supabase.co/storage/v1/object/public/audio/about.mp3";
+        const CUSTOM_LOGO_URL = "https://eqtgkswmmgxqzdpltsfz.supabase.co/storage/v1/object/public/Images/Logo.png";
+        const DEVICE_SESSION_KEY = "lehar_device_session_v1";
+
+        const isSupabaseConfigured =
+            typeof SUPABASE_URL === "string" &&
+            SUPABASE_URL.startsWith("https://") &&
+            !SUPABASE_URL.includes("YOUR-PROJECT-ID") &&
+            typeof SUPABASE_ANON_KEY === "string" &&
+            SUPABASE_ANON_KEY.length > 10 &&
+            !SUPABASE_ANON_KEY.includes("YOUR-SUPABASE-ANON-KEY");
+
+        const supabase = isSupabaseConfigured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+        let usersList = [];
+        let tasksList = [];
+        let notificationsList = [];
+        let loggedInUserId = null;
+        let pendingLoginUserId = null;
+        let activeTab = 'overview';
+
+        function getTodayLocalISO() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        let dateFilterMode = 'single'; // 'single' | 'range'
+        let selectedDate = getTodayLocalISO();
+        let rangeStartDate = '2026-12-01';
+        let rangeEndDate = '2026-12-31';
+        let stagedCheckboxes = {};
+        let stagedRemarks = {};
+        let stagedVoices = {};
+        let photoTargetUserId = null;
+        let voiceTargetTaskId = null;
+        let realtimeChannel = null;
+        let readNotifIdsMemory = [];
+        let currentStatusSheetFilter = 'all'; // 'all' | 'completed' | 'pending'
+
+        let mediaRecorderInstance = null;
+        let recordedAudioChunks = [];
+        let recordingTaskId = null;
+
+        function applyCustomBrandLogo() {
+            const cleanUrl = String(CUSTOM_LOGO_URL || '').trim();
+            if (!cleanUrl) return;
+            document.querySelectorAll('.brand-logo-slot').forEach(slot => {
+                slot.className = 'brand-logo-slot w-12 h-12 rounded-2xl bg-white p-1 flex items-center justify-center shadow-lg shrink-0 overflow-hidden';
+                slot.innerHTML = `<img src="${escapeAttr(cleanUrl)}" alt="Lehar Resort & Club Logo" class="w-full h-full object-contain">`;
+            });
+        }
+
+        window.toggleTopOptionsDrawer = function() {
+            const drawer = document.getElementById('topOptionsDrawer');
+            const backdrop = document.getElementById('topOptionsDrawerBackdrop');
+            if (!drawer || !backdrop) return;
+            const isHidden = drawer.classList.contains('hidden');
+            if (isHidden) {
+                drawer.classList.remove('hidden');
+                backdrop.classList.remove('hidden');
+                refreshIcons();
+            } else {
+                closeTopOptionsDrawer();
+            }
+        };
+
+        window.closeTopOptionsDrawer = function() {
+            const drawer = document.getElementById('topOptionsDrawer');
+            const backdrop = document.getElementById('topOptionsDrawerBackdrop');
+            if (drawer) drawer.classList.add('hidden');
+            if (backdrop) backdrop.classList.add('hidden');
+        };
+
+        function parseVoiceNotesField(rawVoiceNote, fallbackAuthor = 'Staff') {
+            if (!rawVoiceNote) return [];
+            if (Array.isArray(rawVoiceNote)) {
+                return rawVoiceNote.filter(v => v && v.src);
+            }
+            if (typeof rawVoiceNote === 'string') {
+                const trimmed = rawVoiceNote.trim();
+                if (!trimmed) return [];
+                if (trimmed.startsWith('[')) {
+                    try {
+                        const parsed = JSON.parse(trimmed);
+                        if (Array.isArray(parsed)) {
+                            return parsed.filter(v => v && v.src);
+                        }
+                    } catch (e) {}
+                }
+                return [{
+                    id: 'voice-legacy',
+                    src: trimmed,
+                    by: fallbackAuthor || 'Staff',
+                    role: 'STAFF',
+                    time: ''
+                }];
+            }
+            return [];
+        }
+
+        function serializeVoiceNotesField(voiceArray) {
+            const clean = Array.isArray(voiceArray) ? voiceArray.filter(v => v && v.src) : [];
+            return clean.length ? JSON.stringify(clean) : '';
+        }
+
+        function getCurrentActorInfo() {
+            const currentUser = usersList.find(u => u.id === loggedInUserId);
+            return {
+                name: currentUser ? currentUser.name : 'Staff',
+                role: currentUser ? currentUser.role : 'STAFF'
+            };
+        }
+
+        function formatNowTimeLabel() {
+            try {
+                return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function isTaskInActiveDateFilter(task) {
+            if (!task || !task.date) return true;
+            if (dateFilterMode === 'range') {
+                if (rangeStartDate && task.date < rangeStartDate) return false;
+                if (rangeEndDate && task.date > rangeEndDate) return false;
+                return true;
+            }
+            return !selectedDate || task.date === selectedDate;
+        }
+
+        function getActiveDateLabel() {
+            if (dateFilterMode === 'range') {
+                const startLbl = rangeStartDate ? formatPrettyDate(rangeStartDate) : 'Start';
+                const endLbl = rangeEndDate ? formatPrettyDate(rangeEndDate) : 'End';
+                return `${startLbl} to ${endLbl}`;
+            }
+            return formatPrettyDate(selectedDate);
+        }
+
+        function syncDateFilterControlsUI() {
+            const singleBtn = document.getElementById('modeSingleDateBtn');
+            const rangeBtn = document.getElementById('modeRangeDateBtn');
+            const singleWrap = document.getElementById('singleDatePickerWrap');
+            const rangeWrap = document.getElementById('rangeDatePickerWrap');
+            const dateInput = document.getElementById('activeDatePicker');
+            const startInput = document.getElementById('rangeStartPicker');
+            const endInput = document.getElementById('rangeEndPicker');
+
+            if (dateInput) dateInput.value = selectedDate;
+            if (startInput) startInput.value = rangeStartDate;
+            if (endInput) endInput.value = rangeEndDate;
+
+            if (dateFilterMode === 'range') {
+                singleBtn.className = 'px-2.5 py-1 rounded-md text-slate-300 hover:text-white font-bold transition';
+                rangeBtn.className = 'px-2.5 py-1 rounded-md bg-gold-500 text-navy-950 font-extrabold transition';
+                singleWrap.classList.add('hidden');
+                rangeWrap.classList.remove('hidden');
+                rangeWrap.classList.add('flex');
+            } else {
+                singleBtn.className = 'px-2.5 py-1 rounded-md bg-gold-500 text-navy-950 font-extrabold transition';
+                rangeBtn.className = 'px-2.5 py-1 rounded-md text-slate-300 hover:text-white font-bold transition';
+                singleWrap.classList.remove('hidden');
+                rangeWrap.classList.add('hidden');
+                rangeWrap.classList.remove('flex');
+            }
+        }
+
+        window.setDateFilterMode = function(mode) {
+            dateFilterMode = mode === 'range' ? 'range' : 'single';
+            syncDateFilterControlsUI();
+            renderLoginScreen();
+            if (loggedInUserId) renderAuthenticatedWorkspace();
+        };
+
+        window.handleDateRangeChange = function() {
+            const sVal = document.getElementById('rangeStartPicker')?.value || '';
+            const eVal = document.getElementById('rangeEndPicker')?.value || '';
+            if (sVal && eVal && sVal > eVal) {
+                rangeStartDate = eVal;
+                rangeEndDate = sVal;
+                document.getElementById('rangeStartPicker').value = rangeStartDate;
+                document.getElementById('rangeEndPicker').value = rangeEndDate;
+            } else {
+                rangeStartDate = sVal;
+                rangeEndDate = eVal;
+            }
+            dateFilterMode = 'range';
+            syncDateFilterControlsUI();
+            renderLoginScreen();
+            if (loggedInUserId) renderAuthenticatedWorkspace();
+        };
+
+        window.applyDecFullRange = function() {
+            rangeStartDate = '2026-12-01';
+            rangeEndDate = '2026-12-31';
+            dateFilterMode = 'range';
+            syncDateFilterControlsUI();
+            renderLoginScreen();
+            if (loggedInUserId) renderAuthenticatedWorkspace();
+            showToast('Showing data from 1 Dec 2026 to 31 Dec 2026.', 'info');
+        };
+
+        function saveDeviceSession(userId, tabName = 'overview') {
+            try {
+                if (!userId) {
+                    localStorage.removeItem(DEVICE_SESSION_KEY);
+                    return;
+                }
+                localStorage.setItem(DEVICE_SESSION_KEY, JSON.stringify({
+                    userId,
+                    activeTab: tabName || 'overview'
+                }));
+            } catch (e) {}
+        }
+
+        function readDeviceSession() {
+            try {
+                const raw = localStorage.getItem(DEVICE_SESSION_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed.userId === 'string' && parsed.userId) {
+                    return parsed;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function restoreSessionFromDevice() {
+            const saved = readDeviceSession();
+            if (!saved) return false;
+            const user = usersList.find(u => u.id === saved.userId);
+            if (!user) return false;
+            loggedInUserId = user.id;
+            activeTab = user.role === 'ADMIN'
+                ? (saved.activeTab && saved.activeTab !== 'electrical-group' ? saved.activeTab : 'overview')
+                : user.id;
+            selectedDate = getTodayLocalISO();
+            syncDateFilterControlsUI();
+            document.getElementById('aboutScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('mainAppScreen').classList.remove('hidden');
+            renderAuthenticatedWorkspace();
+            return true;
+        }
+
+        const INITIAL_USERS = [
+            {
+                id: 'jahangir-marri',
+                order: 0,
+                numberLabel: 'Admin',
+                name: 'Chairman Mir Jahangir Khan Marri',
+                shortName: 'Chairman Mir Jahangir Khan Marri',
+                department: 'Executive Chairman • Full Oversight',
+                reportsTo: 'Executive Chairman',
+                role: 'ADMIN',
+                password: 'jahangir123',
+                icon: 'shield',
+                avatar: 'https://placehold.co/160x160/0B253A/F59E0B?text=JM'
+            },
+            {
+                id: 'hassan-marri',
+                order: 0.5,
+                numberLabel: 'Admin',
+                name: 'Hassan Marri',
+                shortName: 'Hassan Marri',
+                department: 'Director Operations • Full Oversight',
+                reportsTo: 'Director Operations',
+                role: 'ADMIN',
+                password: 'hassan123',
+                icon: 'shield',
+                avatar: 'https://placehold.co/160x160/123552/FBBF24?text=HM'
+            },
+            {
+                id: 'basit',
+                order: 1,
+                numberLabel: '1',
+                name: 'Basit',
+                shortName: '1. Basit',
+                department: 'Central Register',
+                reportsTo: 'In-Charge Central Register',
+                role: 'STAFF',
+                password: 'basit123',
+                icon: 'clipboard-list',
+                avatar: 'https://placehold.co/160x160/1E3A8A/FFFFFF?text=BA'
+            },
+            {
+                id: 'shoaib-ahmed',
+                order: 2,
+                numberLabel: '2',
+                name: 'Shoaib Ahmed',
+                shortName: '2. Shoaib Ahmed',
+                department: 'Clients & Visits',
+                reportsTo: 'Client Relations Officer',
+                role: 'STAFF',
+                password: 'shoaib123',
+                icon: 'users',
+                avatar: 'https://placehold.co/160x160/0F766E/FFFFFF?text=SA'
+            },
+            {
+                id: 'anwar-marri',
+                order: 3,
+                numberLabel: '3',
+                name: 'Anwar Marri',
+                shortName: '3. Anwar Marri',
+                department: 'Hotel & Kitchen',
+                reportsTo: 'Hotel & Kitchen Supervisor',
+                role: 'STAFF',
+                password: 'anwar123',
+                icon: 'utensils',
+                avatar: 'https://placehold.co/160x160/B45309/FFFFFF?text=AM'
+            },
+            {
+                id: 'qurban-ali',
+                order: 4,
+                numberLabel: '4',
+                name: 'Qurban Ali',
+                shortName: '4. Qurban Ali',
+                department: 'Motors & Plants',
+                reportsTo: 'Motors & Plants In-Charge',
+                role: 'STAFF',
+                password: 'qurban123',
+                icon: 'wrench',
+                avatar: 'https://placehold.co/160x160/0369A1/FFFFFF?text=QA'
+            },
+            {
+                id: 'haji-shabir',
+                order: 5,
+                numberLabel: '5',
+                name: 'Haji Shabir',
+                shortName: '5. Haji Shabir',
+                department: 'Civil Construction',
+                reportsTo: 'Civil Construction Lead',
+                role: 'STAFF',
+                password: 'shabir123',
+                icon: 'hard-hat',
+                avatar: 'https://placehold.co/160x160/4338CA/FFFFFF?text=HS'
+            },
+            {
+                id: 'kamran',
+                order: 6,
+                numberLabel: '6',
+                name: 'Kamran',
+                shortName: '6. Kamran',
+                department: 'Iron & Gate Plan',
+                reportsTo: 'Fabrication & Gate Supervisor',
+                role: 'STAFF',
+                password: 'kamran123',
+                icon: 'warehouse',
+                avatar: 'https://placehold.co/160x160/334155/FFFFFF?text=KA'
+            },
+            {
+                id: 'farrukh-khan',
+                order: 7,
+                numberLabel: '7',
+                name: 'Farrukh Khan',
+                shortName: '7. Farrukh Khan',
+                department: 'Sales & Finance',
+                reportsTo: 'Sales & Finance Officer',
+                role: 'STAFF',
+                password: 'farrukh123',
+                icon: 'wallet',
+                avatar: 'https://placehold.co/160x160/047857/FFFFFF?text=FK'
+            },
+            {
+                id: 'farooq',
+                order: 8,
+                numberLabel: '8',
+                name: 'Farooq',
+                shortName: '8. Farooq',
+                department: 'IT, Social Media & Promotion',
+                reportsTo: 'IT & Media Coordinator',
+                role: 'STAFF',
+                password: 'farooq123',
+                icon: 'megaphone',
+                avatar: 'https://placehold.co/160x160/6D28D9/FFFFFF?text=FA'
+            },
+            {
+                id: 'burhan',
+                order: 9,
+                numberLabel: '9A',
+                name: 'Burhan',
+                shortName: '9A. Burhan',
+                department: 'Electrical Work (Pool House)',
+                reportsTo: 'Electrical Technician',
+                role: 'STAFF',
+                password: 'burhan123',
+                icon: 'zap',
+                avatar: 'https://placehold.co/160x160/D97706/FFFFFF?text=BU'
+            },
+            {
+                id: 'yaseen',
+                order: 10,
+                numberLabel: '9B',
+                name: 'Yaseen',
+                shortName: '9B. Yaseen',
+                department: 'Electrical Work (Hotel Rooms)',
+                reportsTo: 'Electrical Technician',
+                role: 'STAFF',
+                password: 'yaseen123',
+                icon: 'zap',
+                avatar: 'https://placehold.co/160x160/CA8A04/FFFFFF?text=YA'
+            },
+            {
+                id: 'ali',
+                order: 11,
+                numberLabel: '9C',
+                name: 'Ali',
+                shortName: '9C. Ali',
+                department: 'Power, Pumps & Testing',
+                reportsTo: 'Power & Pump Technician',
+                role: 'STAFF',
+                password: 'ali123',
+                icon: 'zap',
+                avatar: 'https://placehold.co/160x160/0284C7/FFFFFF?text=AL'
+            },
+            {
+                id: 'asad',
+                order: 12,
+                numberLabel: '9D',
+                name: 'Asad',
+                shortName: '9D. Asad',
+                department: 'Electrical & Assigned Tasks',
+                reportsTo: 'Field Technician',
+                role: 'STAFF',
+                password: 'asad123',
+                icon: 'zap',
+                avatar: 'https://placehold.co/160x160/0D9488/FFFFFF?text=AS'
+            }
+        ];
+
+        const INITIAL_TASKS = [
+            {
+                assigneeId: "basit",
+                title: "Central Daily Work Register & Attendance",
+                location: "Central Register Office",
+                description: "تمام شعبوں کی روزانہ حاضری، سٹاک انٹری اور شام 6 بجے کی رپورٹ مرکزی رجسٹر میں درج کریں۔",
+                date: "2026-12-03",
+                targetLabel: "Daily • 6:00 PM",
+                completed: false,
+                remark: "",
+                voiceNotes: [],
+                assignedBy: "Chairman Mir Jahangir Khan Marri",
+                createdAt: 2015
+            },
+            {
+                assigneeId: "farooq",
+                title: "Social Media",
+                location: "Facebook, Instagram & TikTok",
+                description: "پوسٹوں اور ویڈیوز کا شیڈول بنائیں۔ پیغامات اور تبصرے دیکھیں اور دلچسپی رکھنے والوں کو بروقت جواب دیں۔",
+                date: "2026-12-03",
+                targetLabel: "Daily • 6:00 PM",
+                completed: false,
+                remark: "",
+                voiceNotes: [],
+                assignedBy: "Hassan Marri",
+                createdAt: 2024
+            },
+            {
+                assigneeId: "burhan",
+                title: "Burhan — Electrical Work",
+                location: "Pool House 1 & 2",
+                description: "انڈر گراؤنڈ پائپنگ اور ڈی بی پینل کی وائرنگ مکمل کریں اور لائٹ پوائنٹس کی جانچ کریں۔",
+                date: "2026-12-03",
+                targetLabel: "5 Dec",
+                completed: false,
+                remark: "",
+                voiceNotes: [],
+                assignedBy: "Hassan Marri",
+                createdAt: 2026
+            }
+        ];
+
+        function escapeHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeAttr(str) {
+            return escapeHTML(str);
+        }
+
+        function mapUserFromDb(row) {
+            return {
+                id: row.id,
+                order: Number(row.order ?? 99),
+                numberLabel: row.number_label || '',
+                name: row.name,
+                shortName: row.short_name || row.name,
+                department: row.department || '',
+                reportsTo: row.reports_to || '',
+                role: row.role || 'STAFF',
+                password: row.password,
+                icon: row.icon || 'user',
+                avatar: row.avatar || ''
+            };
+        }
+
+        function mapUserToDb(u) {
+            return {
+                id: u.id,
+                order: u.order ?? 99,
+                number_label: u.numberLabel ?? null,
+                name: u.name,
+                short_name: u.shortName ?? u.name,
+                department: u.department ?? null,
+                reports_to: u.reportsTo ?? null,
+                role: u.role ?? 'STAFF',
+                password: u.password,
+                icon: u.icon ?? 'user',
+                avatar: u.avatar ?? null
+            };
+        }
+
+        function mapTaskFromDb(row) {
+            const parsedVoices = parseVoiceNotesField(row.voice_note, row.completed_by || 'Staff');
+            return {
+                id: String(row.id),
+                assigneeId: row.assignee_id,
+                title: row.title,
+                location: row.location || '',
+                description: row.description,
+                date: row.task_date,
+                targetLabel: row.target_label || '',
+                completed: Boolean(row.completed),
+                completedBy: row.completed_by || null,
+                remark: row.remark || '',
+                voiceNotes: parsedVoices,
+                assignedBy: row.assigned_by || 'Admin',
+                createdAt: Number(row.created_at || 0),
+                updatedAt: row.updated_at ? Number(row.updated_at) : null
+            };
+        }
+
+        function updateSyncStatusBadge(statusText, isConnected) {
+            const badges = [document.getElementById('loginSyncBadge'), document.getElementById('headerSyncBadge')];
+            badges.forEach(badge => {
+                if (!badge) return;
+                if (isConnected) {
+                    badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+                    badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>${escapeHTML(statusText)}`;
+                } else {
+                    badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30';
+                    badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span>${escapeHTML(statusText)}`;
+                }
+            });
+        }
+
+        window.showToast = function(msg, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const el = document.createElement('div');
+            const bg = type === 'success' ? 'bg-navy-900 border-emerald-500' : (type === 'error' ? 'bg-rose-900 border-rose-500' : 'bg-navy-800 border-gold-500');
+            const icon = type === 'success' ? 'check-circle-2' : (type === 'error' ? 'alert-triangle' : 'info');
+            el.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl text-white border-l-4 ${bg} shadow-2xl text-xs sm:text-sm font-semibold transition-all duration-300 transform translate-y-2 opacity-0`;
+            el.innerHTML = `<i data-lucide="${icon}" class="w-5 h-5 text-gold-400 shrink-0"></i><span class="flex-1">${escapeHTML(msg)}</span>`;
+            container.appendChild(el);
+            refreshIcons();
+            requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => el.remove(), 300);
+            }, 3800);
+        };
+
+        function refreshIcons() {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch (e) {}
+        }
+
+        function formatPrettyDate(isoStr) {
+            if (!isoStr) return '3 Dec 2026';
+            const [y, m, d] = isoStr.split('-').map(Number);
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            return `${d || 3} ${months[(m || 1) - 1] || 'Dec'} ${y || 2026}`;
+        }
+
+        function syncAboutScreen() {
+            const audioEl = document.getElementById('aboutJahangirAudioPlayer');
+            const avatarEl = document.getElementById('aboutJahangirAvatar');
+            const jmUser = usersList.find(u => u.id === 'jahangir-marri');
+            if (avatarEl && jmUser && jmUser.avatar) {
+                avatarEl.src = jmUser.avatar;
+            }
+            if (audioEl && audioEl.getAttribute('src') !== ABOUT_VOICE_URL) {
+                audioEl.setAttribute('src', ABOUT_VOICE_URL);
+                audioEl.load();
+            }
+        }
+
+        window.openLoginFromAbout = function() {
+            document.getElementById('aboutScreen').classList.add('hidden');
+            document.getElementById('mainAppScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            renderLoginScreen();
+            refreshIcons();
+        };
+
+        window.backToAboutScreen = function() {
+            if (loggedInUserId) return;
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('mainAppScreen').classList.add('hidden');
+            document.getElementById('aboutScreen').classList.remove('hidden');
+            syncAboutScreen();
+            refreshIcons();
+        };
+
+        function loadFallbackState(statusLabel, toastMsg, toastType) {
+            usersList = INITIAL_USERS.map(u => Object.assign({}, u));
+            tasksList = INITIAL_TASKS.map((t, idx) => Object.assign({ id: 'local-' + idx }, t));
+            buildNotificationsFromTasks();
+            updateSyncStatusBadge(statusLabel, false);
+            syncAboutScreen();
+            renderLoginScreen();
+            if (!loggedInUserId && !restoreSessionFromDevice()) {
+                document.getElementById('mainAppScreen').classList.add('hidden');
+                if (document.getElementById('loginScreen').classList.contains('hidden')) {
+                    document.getElementById('aboutScreen').classList.remove('hidden');
+                }
+            } else if (loggedInUserId) {
+                renderAuthenticatedWorkspace();
+            }
+            refreshIcons();
+            if (toastMsg) showToast(toastMsg, toastType || 'info');
+        }
+
+        function buildNotificationsFromTasks() {
+            const items = [];
+            tasksList.forEach(t => {
+                const staff = usersList.find(u => u.id === t.assigneeId);
+                const staffName = staff ? staff.name : t.assigneeId;
+                const assignId = 'assign_' + t.id;
+                items.push({
+                    id: assignId,
+                    kind: 'ASSIGNED',
+                    assigneeId: t.assigneeId,
+                    title: `New Task: ${t.title}`,
+                    body: `Assigned to ${staffName} by ${t.assignedBy || 'Admin'} for ${formatPrettyDate(t.date)} (${t.targetLabel || '6:00 PM'}).`,
+                    ts: t.createdAt || 0,
+                    read: readNotifIdsMemory.includes(assignId)
+                });
+                if (!t.completed) {
+                    const remId = 'rem_' + t.id + '_' + (t.date || '');
+                    items.push({
+                        id: remId,
+                        kind: 'REMINDER',
+                        assigneeId: t.assigneeId,
+                        title: `Reminder: ${t.title}`,
+                        body: `${staffName} — Pending on ${formatPrettyDate(t.date)} (${t.targetLabel || 'Dec 2026'}). Tick & Save when done.`,
+                        ts: (t.createdAt || 0) + 1,
+                        read: readNotifIdsMemory.includes(remId)
+                    });
+                }
+            });
+            items.sort((a, b) => b.ts - a.ts);
+            notificationsList = items;
+            updateNotifBadgeUI();
+        }
+
+        function updateNotifBadgeUI() {
+            const badge = document.getElementById('notifBadgeCount');
+            const drawerDot = document.getElementById('drawerUnreadDot');
+            const currentUser = usersList.find(u => u.id === loggedInUserId);
+            const relevant = notificationsList.filter(n => currentUser && (currentUser.role === 'ADMIN' || n.assigneeId === currentUser.id));
+            const unread = relevant.filter(n => !n.read).length;
+
+            if (badge) {
+                if (unread > 0) {
+                    badge.textContent = unread > 99 ? '99+' : unread;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+            if (drawerDot) {
+                if (unread > 0) drawerDot.classList.remove('hidden');
+                else drawerDot.classList.add('hidden');
+            }
+        }
+
+        window.toggleNotificationsDrawer = function() {
+            const panel = document.getElementById('notificationsPanel');
+            if (!panel) return;
+            panel.classList.toggle('hidden');
+            if (!panel.classList.contains('hidden')) renderNotificationsDrawer();
+        };
+
+        window.markAllNotificationsRead = function() {
+            readNotifIdsMemory = notificationsList.map(n => n.id);
+            buildNotificationsFromTasks();
+            renderNotificationsDrawer();
+            showToast('All alerts marked as read.', 'info');
+        };
+
+        function renderNotificationsDrawer() {
+            const container = document.getElementById('notificationsListContainer');
+            if (!container) return;
+            const currentUser = usersList.find(u => u.id === loggedInUserId);
+            const relevant = notificationsList.filter(n => currentUser && (currentUser.role === 'ADMIN' || n.assigneeId === currentUser.id)).slice(0, 18);
+            if (!relevant.length) {
+                container.innerHTML = `<div class="col-span-full text-xs text-slate-500 py-4 text-center">No task alerts or reminders right now.</div>`;
+                return;
+            }
+            container.innerHTML = relevant.map(n => {
+                const isRem = n.kind === 'REMINDER';
+                return `
+                    <div class="p-3 rounded-xl border ${n.read ? 'bg-slate-50 border-slate-200 opacity-75' : (isRem ? 'bg-amber-50/70 border-amber-300' : 'bg-sky-50/70 border-sky-200')} flex flex-col justify-between gap-2">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded ${isRem ? 'bg-amber-500 text-navy-950' : 'bg-sky-600 text-white'}">${escapeHTML(n.kind)}</span>
+                                ${!n.read ? '<span class="w-2 h-2 rounded-full bg-rose-500"></span>' : ''}
+                            </div>
+                            <h4 class="text-xs font-extrabold text-navy-950 mt-1.5">${escapeHTML(n.title)}</h4>
+                            <p class="text-[11px] text-slate-600 mt-0.5">${escapeHTML(n.body)}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            refreshIcons();
+        }
+
+        async function bootPortal() {
+            applyCustomBrandLogo();
+            syncDateFilterControlsUI();
+            document.getElementById('newTaskDate').value = selectedDate;
+            usersList = INITIAL_USERS.map(u => Object.assign({}, u));
+            if (!restoreSessionFromDevice()) {
+                document.getElementById('aboutScreen').classList.remove('hidden');
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainAppScreen').classList.add('hidden');
+                syncAboutScreen();
+                renderLoginScreen();
+            }
+            refreshIcons();
+
+            if (!supabase) {
+                loadFallbackState('Demo Mode (Add Supabase Keys)', 'Supabase URL & Key abhi code mein add karein.', 'info');
+                return;
+            }
+
+            try {
+                await seedInitialDataIfNeeded();
+                await listenToCloudData();
+                updateSyncStatusBadge('Supabase Cloud Synced', true);
+            } catch (err) {
+                console.error("Supabase boot error:", err);
+                loadFallbackState('Offline Fallback', 'Supabase connection error: ' + (err && err.message ? err.message : 'Check network/RLS'), 'error');
+            }
+        }
+
+        async function seedInitialDataIfNeeded() {
+            if (!supabase) return;
+            const { count: userCount, error: uErr } = await supabase.from('lehar_users').select('*', { count: 'exact', head: true });
+            if (uErr) throw uErr;
+            if (userCount === 0 || userCount === null) {
+                const { error: insertUErr } = await supabase.from('lehar_users').upsert(INITIAL_USERS.map(mapUserToDb), { onConflict: 'id' });
+                if (insertUErr) throw insertUErr;
+            }
+            const { count: taskCount, error: tErr } = await supabase.from('lehar_tasks').select('*', { count: 'exact', head: true });
+            if (tErr) throw tErr;
+            if (taskCount === 0 || taskCount === null) {
+                const rows = INITIAL_TASKS.map(t => ({
+                    assignee_id: t.assigneeId,
+                    title: t.title,
+                    location: t.location || null,
+                    description: t.description,
+                    task_date: t.date,
+                    target_label: t.targetLabel || null,
+                    completed: Boolean(t.completed),
+                    completed_by: null,
+                    remark: t.remark || '',
+                    voice_note: serializeVoiceNotesField(t.voiceNotes),
+                    assigned_by: t.assignedBy || 'Admin',
+                    created_at: t.createdAt || Date.now()
+                }));
+                const { error: insertTErr } = await supabase.from('lehar_tasks').insert(rows);
+                if (insertTErr) throw insertTErr;
+            }
+        }
+
+        async function refreshUsers() {
+            if (!supabase) return;
+            const { data, error } = await supabase.from('lehar_users').select('*').order('order', { ascending: true });
+            if (error) return;
+            usersList = (data && data.length) ? data.map(mapUserFromDb) : INITIAL_USERS.map(u => Object.assign({}, u));
+            buildNotificationsFromTasks();
+            syncAboutScreen();
+            renderLoginScreen();
+            if (!loggedInUserId) {
+                restoreSessionFromDevice();
+            } else {
+                const currentUser = usersList.find(u => u.id === loggedInUserId);
+                if (!currentUser) {
+                    loggedInUserId = null;
+                    saveDeviceSession(null, null);
+                    document.getElementById('mainAppScreen').classList.add('hidden');
+                    document.getElementById('loginScreen').classList.remove('hidden');
+                    renderLoginScreen();
+                    refreshIcons();
+                    return;
+                }
+                if (activeTab !== 'overview' && !usersList.some(u => u.id === activeTab)) {
+                    activeTab = currentUser.role === 'ADMIN' ? 'overview' : currentUser.id;
+                }
+                renderAuthenticatedWorkspace();
+                if (!document.getElementById('manageStaffModal').classList.contains('hidden')) {
+                    renderAdminStaffManager();
+                }
+            }
+        }
+
+        async function refreshTasks() {
+            if (!supabase) return;
+            const { data, error } = await supabase.from('lehar_tasks').select('*').order('created_at', { ascending: true });
+            if (error) return;
+            tasksList = (data || []).map(mapTaskFromDb);
+            buildNotificationsFromTasks();
+            renderLoginScreen();
+            if (loggedInUserId) renderAuthenticatedWorkspace();
+        }
+
+        async function listenToCloudData() {
+            if (!supabase) return;
+            await Promise.all([refreshUsers(), refreshTasks()]);
+            if (realtimeChannel && typeof supabase.removeChannel === 'function') {
+                try { await supabase.removeChannel(realtimeChannel); } catch (e) {}
+            }
+            realtimeChannel = supabase
+                .channel('lehar-dailywork-realtime')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'lehar_users' }, () => refreshUsers())
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'lehar_tasks' }, () => refreshTasks())
+                .subscribe(status => {
+                    if (status === 'SUBSCRIBED') updateSyncStatusBadge('Supabase Cloud Synced', true);
+                });
+        }
+
+        function renderLoginScreen() {
+            const adminsGrid = document.getElementById('loginAdminsGrid');
+            const staffGrid = document.getElementById('loginStaffGrid');
+            const admins = usersList.filter(u => u.role === 'ADMIN');
+            const staff = usersList.filter(u => u.role !== 'ADMIN');
+
+            adminsGrid.innerHTML = admins.map(admin => `
+                <button type="button" onclick="openPasswordModal('${escapeAttr(admin.id)}')" class="group flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-navy-800 to-navy-900 hover:from-navy-700 hover:to-navy-800 border-2 border-gold-500/50 hover:border-gold-400 text-left shadow-xl transition-all active:scale-[0.99]">
+                    <div class="relative shrink-0">
+                        <img src="${escapeAttr(admin.avatar)}" alt="${escapeAttr(admin.name)}" class="w-16 h-16 rounded-2xl object-cover border-2 border-gold-400 shadow-md">
+                        <span class="absolute -bottom-1.5 -right-1.5 px-2 py-0.5 rounded-md bg-gold-500 text-navy-950 text-[10px] font-extrabold uppercase">Admin</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <h3 class="text-base sm:text-lg font-extrabold text-white group-hover:text-gold-400 transition truncate">${escapeHTML(admin.name)}</h3>
+                        <p class="text-xs text-slate-300 mt-0.5 truncate">${escapeHTML(admin.department)}</p>
+                        <div class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-gold-400">
+                            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                            <span>Click to Enter Admin Password</span>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-5 h-5 text-gold-400 group-hover:translate-x-1 transition shrink-0"></i>
+                </button>
+            `).join('');
+
+            staffGrid.innerHTML = staff.map(member => {
+                const memberTasks = tasksList.filter(t => t.assigneeId === member.id && isTaskInActiveDateFilter(t));
+                const done = memberTasks.filter(t => t.completed).length;
+                return `
+                    <button type="button" onclick="openPasswordModal('${escapeAttr(member.id)}')" class="group flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/95 hover:bg-white border border-white/20 hover:border-gold-400 text-left shadow-md hover:shadow-xl transition-all active:scale-[0.99]">
+                        <img src="${escapeAttr(member.avatar)}" alt="${escapeAttr(member.name)}" class="w-12 h-12 rounded-xl object-cover border-2 border-navy-800/20 group-hover:border-gold-500 shrink-0">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-navy-900 text-gold-400">#${escapeHTML(member.numberLabel)}</span>
+                                <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">${done}/${memberTasks.length} Done</span>
+                            </div>
+                            <h4 class="font-extrabold text-sm text-navy-950 truncate mt-1">${escapeHTML(member.name)}</h4>
+                            <p class="text-[11px] text-slate-500 truncate">${escapeHTML(member.department)}</p>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            refreshIcons();
+        }
+
+        window.openPasswordModal = function(userId) {
+            const user = usersList.find(u => u.id === userId);
+            if (!user) return;
+            pendingLoginUserId = userId;
+            document.getElementById('loginModalAvatar').src = user.avatar;
+            document.getElementById('loginModalName').textContent = user.name;
+            document.getElementById('loginModalDept').textContent = user.department;
+            const badge = document.getElementById('loginModalBadge');
+            if (user.role === 'ADMIN') {
+                badge.textContent = '★ Executive Admin Account';
+                badge.className = 'mt-2 px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-gold-500 text-navy-950';
+            } else {
+                badge.textContent = 'Department Staff ID';
+                badge.className = 'mt-2 px-3 py-0.5 rounded-full text-[11px] font-bold bg-navy-900 text-white';
+            }
+            const input = document.getElementById('loginPasswordInput');
+            input.value = '';
+            input.type = 'password';
+            document.getElementById('loginErrorMsg').classList.add('hidden');
+            document.getElementById('passwordModal').classList.remove('hidden');
+            setTimeout(() => input.focus(), 100);
+            refreshIcons();
+        };
+
+        window.closePasswordModal = function() {
+            document.getElementById('passwordModal').classList.add('hidden');
+            pendingLoginUserId = null;
+        };
+
+        window.togglePasswordVisibility = function() {
+            const input = document.getElementById('loginPasswordInput');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        };
+
+        window.handlePasswordSubmit = function(e) {
+            e.preventDefault();
+            const user = usersList.find(u => u.id === pendingLoginUserId);
+            if (!user) return;
+            const entered = document.getElementById('loginPasswordInput').value.trim();
+            if (entered !== user.password) {
+                document.getElementById('loginErrorMsg').classList.remove('hidden');
+                return;
+            }
+
+            const targetTab = user.role === 'ADMIN' ? 'overview' : user.id;
+            loggedInUserId = user.id;
+            stagedCheckboxes = {};
+            stagedRemarks = {};
+            stagedVoices = {};
+            activeTab = targetTab;
+            selectedDate = getTodayLocalISO();
+            saveDeviceSession(loggedInUserId, activeTab);
+            syncDateFilterControlsUI();
+
+            closePasswordModal();
+            document.getElementById('aboutScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('mainAppScreen').classList.remove('hidden');
+            renderAuthenticatedWorkspace();
+            showToast(`Welcome, ${user.name}!`, 'success');
+        };
+
+        window.signOutUser = function() {
+            if (mediaRecorderInstance && mediaRecorderInstance.state !== 'inactive') {
+                try { mediaRecorderInstance.stop(); } catch (e) {}
+            }
+            loggedInUserId = null;
+            saveDeviceSession(null, null);
+            stagedCheckboxes = {};
+            stagedRemarks = {};
+            stagedVoices = {};
+            document.getElementById('notificationsPanel').classList.add('hidden');
+            document.getElementById('mainAppScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            renderLoginScreen();
+            showToast('Signed out safely on this device.', 'info');
+        };
+
+        function renderAuthenticatedWorkspace() {
+            const currentUser = usersList.find(u => u.id === loggedInUserId);
+            if (!currentUser) return;
+            document.getElementById('topBarUserAvatar').src = currentUser.avatar;
+            document.getElementById('topBarUserName').textContent = currentUser.name;
+            const addTaskBtn = document.getElementById('adminAddTaskBtn');
+            const manageStaffBtn = document.getElementById('adminManageStaffBtn');
+            if (currentUser.role === 'ADMIN') {
+                addTaskBtn.classList.remove('hidden');
+                manageStaffBtn.classList.remove('hidden');
+            } else {
+                addTaskBtn.classList.add('hidden');
+                manageStaffBtn.classList.add('hidden');
+            }
+            updateNotifBadgeUI();
+            renderDepartmentNavStrip(currentUser);
+            updateUnsavedBarUI();
+            if (currentUser.role === 'ADMIN' && activeTab === 'overview') {
+                renderExecutiveOverview();
+            } else {
+                renderDepartmentChecklistView(currentUser.role === 'ADMIN' ? activeTab : currentUser.id, currentUser);
+            }
+            refreshIcons();
+        }
+
+        function renderDepartmentNavStrip(currentUser) {
+            const container = document.getElementById('departmentTabsContainer');
+            const staffMembers = usersList.filter(u => u.role !== 'ADMIN');
+            if (currentUser.role !== 'ADMIN') {
+                container.innerHTML = `
+                    <div class="flex items-center justify-between w-full py-0.5 text-xs">
+                        <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gold-500 text-navy-950 font-extrabold shadow">
+                            <i data-lucide="${escapeAttr(currentUser.icon || 'clipboard-check')}" class="w-4 h-4"></i>
+                            <span>${escapeHTML(currentUser.shortName)} — ${escapeHTML(currentUser.department)}</span>
+                        </div>
+                        <span class="text-slate-300 hidden sm:inline">Tick task, add remark or voice note, then open Menu & click <strong class="text-emerald-400">Save</strong></span>
+                    </div>
+                `;
+                return;
+            }
+            const overviewActive = activeTab === 'overview';
+            let html = `
+                <button type="button" onclick="switchWorkspaceTab('overview')" class="shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${overviewActive ? 'bg-gold-500 text-navy-950 shadow-md' : 'text-slate-300 hover:bg-white/10 hover:text-white'}">
+                    <i data-lucide="pie-chart" class="w-4 h-4"></i>
+                    <div class="text-left">
+                        <div class="leading-tight">Executive Overview</div>
+                        <div class="text-[10px] opacity-80 font-medium">All Departments</div>
+                    </div>
+                </button>
+            `;
+            html += staffMembers.map(m => {
+                const isActive = activeTab === m.id;
+                return `
+                    <button type="button" onclick="switchWorkspaceTab('${escapeAttr(m.id)}')" class="shrink-0 flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${isActive ? 'bg-gold-500 text-navy-950 shadow-md' : 'text-slate-300 hover:bg-white/10 hover:text-white'}">
+                        <img src="${escapeAttr(m.avatar)}" alt="${escapeAttr(m.name)}" class="w-6 h-6 rounded-full object-cover border ${isActive ? 'border-navy-950' : 'border-white/30'}">
+                        <div class="text-left">
+                            <div class="leading-tight">${escapeHTML(m.shortName)}</div>
+                            <div class="text-[10px] opacity-80 font-medium">${escapeHTML(m.department)}</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+            html += `
+                <div class="ml-auto shrink-0 hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-[11px] font-bold text-gold-400">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                    <span>${escapeHTML(currentUser.name)}: Full Oversight</span>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        window.switchWorkspaceTab = function(tabId) {
+            activeTab = tabId;
+            if (loggedInUserId) saveDeviceSession(loggedInUserId, activeTab);
+            renderAuthenticatedWorkspace();
+        };
+
+        function getEffectiveDone(task) {
+            return Object.prototype.hasOwnProperty.call(stagedCheckboxes, task.id) ? stagedCheckboxes[task.id] : Boolean(task.completed);
+        }
+
+        function getEffectiveRemark(task) {
+            return Object.prototype.hasOwnProperty.call(stagedRemarks, task.id) ? stagedRemarks[task.id] : (task.remark || '');
+        }
+
+        function getEffectiveVoiceList(task) {
+            if (Object.prototype.hasOwnProperty.call(stagedVoices, task.id)) {
+                return Array.isArray(stagedVoices[task.id]) ? stagedVoices[task.id] : [];
+            }
+            return parseVoiceNotesField(task.voiceNotes, task.completedBy || 'Staff');
+        }
+
+        function isTaskStaged(task) {
+            return Object.prototype.hasOwnProperty.call(stagedCheckboxes, task.id) ||
+                Object.prototype.hasOwnProperty.call(stagedRemarks, task.id) ||
+                Object.prototype.hasOwnProperty.call(stagedVoices, task.id);
+        }
+
+        window.toggleTaskCheckbox = function(taskId, currentSavedState) {
+            const existing = Object.prototype.hasOwnProperty.call(stagedCheckboxes, taskId) ? stagedCheckboxes[taskId] : currentSavedState;
+            const next = !existing;
+            if (next === currentSavedState) delete stagedCheckboxes[taskId];
+            else stagedCheckboxes[taskId] = next;
+            renderAuthenticatedWorkspace();
+        };
+
+        window.handleTaskRemarkInput = function(taskId, savedRemark, val) {
+            if (val === (savedRemark || '')) delete stagedRemarks[taskId];
+            else stagedRemarks[taskId] = val;
+            updateUnsavedBarUI();
+        };
+
+        function appendVoiceEntryToTask(taskId, audioDataUrl) {
+            const task = tasksList.find(t => t.id === String(taskId));
+            if (!task) return;
+            const currentList = getEffectiveVoiceList(task).slice();
+            const actor = getCurrentActorInfo();
+            currentList.push({
+                id: 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                src: audioDataUrl,
+                by: actor.name,
+                role: actor.role,
+                time: formatNowTimeLabel()
+            });
+            stagedVoices[task.id] = currentList;
+            renderAuthenticatedWorkspace();
+            showToast(`Voice note (${actor.name}) add ho gayi! Save dabayein.`, 'success');
+        }
+
+        window.triggerStaffVoiceUpload = function(taskId) {
+            voiceTargetTaskId = taskId;
+            const input = document.getElementById('staffVoiceFileInput');
+            if (!input) return;
+            input.value = '';
+            input.click();
+        };
+
+        document.getElementById('staffVoiceFileInput').addEventListener('change', function(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file || !voiceTargetTaskId) return;
+            if (file.size > 4 * 1024 * 1024) {
+                showToast('Voice file 4MB se choti rakhen.', 'error');
+                return;
+            }
+            const targetId = voiceTargetTaskId;
+            voiceTargetTaskId = null;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                appendVoiceEntryToTask(targetId, ev.target.result);
+            };
+            reader.readAsDataURL(file);
+        });
+
+        window.toggleVoiceRecording = async function(taskId) {
+            if (mediaRecorderInstance && mediaRecorderInstance.state !== 'inactive') {
+                if (recordingTaskId && recordingTaskId !== String(taskId)) {
+                    showToast('Pehle mojooda recording Stop karein.', 'info');
+                    return;
+                }
+                try {
+                    mediaRecorderInstance.stop();
+                } catch (e) {}
+                return;
+            }
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+                showToast('Is browser/device mein live mic recording supported nahi hai — Upload Voice use karein.', 'error');
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                recordedAudioChunks = [];
+                recordingTaskId = String(taskId);
+                const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '';
+                mediaRecorderInstance = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+
+                mediaRecorderInstance.ondataavailable = function(event) {
+                    if (event.data && event.data.size > 0) {
+                        recordedAudioChunks.push(event.data);
+                    }
+                };
+
+                mediaRecorderInstance.onstop = function() {
+                    try {
+                        stream.getTracks().forEach(track => track.stop());
+                    } catch (e) {}
+                    const finishedTaskId = recordingTaskId;
+                    const finalMime = mediaRecorderInstance.mimeType || 'audio/webm';
+                    mediaRecorderInstance = null;
+                    recordingTaskId = null;
+
+                    if (!recordedAudioChunks.length) {
+                        renderAuthenticatedWorkspace();
+                        return;
+                    }
+                    const blob = new Blob(recordedAudioChunks, { type: finalMime });
+                    recordedAudioChunks = [];
+                    if (blob.size > 4 * 1024 * 1024) {
+                        showToast('Recorded voice 4MB se badi hai.', 'error');
+                        renderAuthenticatedWorkspace();
+                        return;
+                    }
+                    const reader = new FileReader();
+                    reader.onload = function(ev) {
+                        if (finishedTaskId) {
+                            appendVoiceEntryToTask(finishedTaskId, ev.target.result);
+                        }
+                    };
+                    reader.readAsDataURL(blob);
+                };
+
+                mediaRecorderInstance.start();
+                renderAuthenticatedWorkspace();
+                showToast('Recording shuru ho gayi! Mukammal hone par Stop dabayein.', 'info');
+            } catch (err) {
+                console.error("Mic recording error:", err);
+                recordingTaskId = null;
+                mediaRecorderInstance = null;
+                renderAuthenticatedWorkspace();
+                showToast('Microphone permission allow karein ya Upload Voice use karein.', 'error');
+            }
+        };
+
+        window.removeSingleVoiceNote = function(taskId, voiceId) {
+            const task = tasksList.find(t => t.id === String(taskId));
+            if (!task) return;
+            const currentList = getEffectiveVoiceList(task).filter(v => v.id !== voiceId);
+            stagedVoices[task.id] = currentList;
+            renderAuthenticatedWorkspace();
+            showToast('Voice note hata di gayi (Save dabayein).', 'info');
+        };
+
+        function renderTaskRemarkVoiceBox(task, compactMode = false) {
+            const remarkVal = getEffectiveRemark(task);
+            const voiceList = getEffectiveVoiceList(task);
+            const hasRemarkChange = Object.prototype.hasOwnProperty.call(stagedRemarks, task.id);
+            const hasVoiceChange = Object.prototype.hasOwnProperty.call(stagedVoices, task.id);
+            const isRecordingThisTask = recordingTaskId === String(task.id) && mediaRecorderInstance && mediaRecorderInstance.state !== 'inactive';
+
+            return `
+                <div onclick="event.stopPropagation()" class="${compactMode ? 'mt-3' : 'mt-3.5'} pt-3 border-t border-slate-100 space-y-2.5 no-print">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <label class="text-[11px] font-bold text-slate-600">Staff Remark (Optional — Urdu / English):</label>
+                            ${hasRemarkChange ? '<span class="text-[10px] font-extrabold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">Unsaved</span>' : ''}
+                        </div>
+                        <input type="text" dir="auto" value="${escapeAttr(remarkVal)}" placeholder="ریمارک لکھیں یا کام کی تفصیل درج کریں..." oninput="handleTaskRemarkInput('${escapeAttr(task.id)}', '${escapeAttr(task.remark || '')}', this.value)" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 focus:border-navy-800 focus:outline-none text-xs urdu-text bg-slate-50/70">
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="toggleVoiceRecording('${escapeAttr(task.id)}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg ${isRecordingThisTask ? 'bg-rose-600 hover:bg-rose-700 text-white animate-pulse' : 'bg-amber-500 hover:bg-amber-600 text-navy-950'} text-[11px] font-extrabold transition">
+                            <i data-lucide="${isRecordingThisTask ? 'square' : 'mic'}" class="w-3.5 h-3.5"></i>
+                            <span>${isRecordingThisTask ? 'Stop Recording' : 'Record Voice'}</span>
+                        </button>
+                        <button type="button" onclick="triggerStaffVoiceUpload('${escapeAttr(task.id)}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-gold-400 text-[11px] font-extrabold transition">
+                            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                            <span>Upload Voice</span>
+                        </button>
+                        ${hasVoiceChange ? '<span class="ml-auto text-[10px] font-extrabold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">Unsaved Voice</span>' : ''}
+                    </div>
+
+                    ${voiceList.length > 0 ? `
+                        <div class="space-y-2">
+                            ${voiceList.map(v => {
+                                const isAdminVoice = v.role === 'ADMIN';
+                                return `
+                                    <div class="bg-slate-50 border ${isAdminVoice ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200'} rounded-xl p-2.5 space-y-1.5">
+                                        <div class="flex items-center justify-between gap-2 text-[11px]">
+                                            <div class="flex items-center gap-1.5 min-w-0">
+                                                <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase ${isAdminVoice ? 'bg-gold-500 text-navy-950' : 'bg-navy-900 text-white'}">${isAdminVoice ? 'ADMIN' : 'STAFF'}</span>
+                                                <strong class="text-navy-950 truncate">${escapeHTML(v.by || 'Voice Note')}</strong>
+                                                ${v.time ? `<span class="text-[10px] text-slate-400">• ${escapeHTML(v.time)}</span>` : ''}
+                                            </div>
+                                            <button type="button" onclick="removeSingleVoiceNote('${escapeAttr(task.id)}', '${escapeAttr(v.id)}')" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold text-rose-600 hover:bg-rose-50 shrink-0">
+                                                <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                                <span>Delete</span>
+                                            </button>
+                                        </div>
+                                        <audio controls src="${escapeAttr(v.src)}" class="w-full h-8"></audio>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function updateUnsavedBarUI() {
+            const changedIds = new Set([...Object.keys(stagedCheckboxes), ...Object.keys(stagedRemarks), ...Object.keys(stagedVoices)]);
+            const count = changedIds.size;
+            const alertBar = document.getElementById('unsavedAlertBar');
+            const pill = document.getElementById('unsavedCountPill');
+            if (count > 0) {
+                alertBar.classList.remove('hidden');
+                pill.textContent = count;
+                pill.classList.remove('hidden');
+            } else {
+                alertBar.classList.add('hidden');
+                pill.classList.add('hidden');
+            }
+        }
+
+        window.saveAllPendingTasks = async function() {
+            const changedIds = Array.from(new Set([...Object.keys(stagedCheckboxes), ...Object.keys(stagedRemarks), ...Object.keys(stagedVoices)]));
+            if (!changedIds.length) {
+                showToast('Koi unsaved change nahi hai.', 'info');
+                return;
+            }
+            const currentUser = usersList.find(u => u.id === loggedInUserId);
+            const saveBtn = document.getElementById('headerSaveBtn');
+            saveBtn.disabled = true;
+            try {
+                for (const taskId of changedIds) {
+                    const task = tasksList.find(t => t.id === taskId);
+                    if (!task) continue;
+                    const nextDone = Object.prototype.hasOwnProperty.call(stagedCheckboxes, taskId) ? stagedCheckboxes[taskId] : task.completed;
+                    const nextRemark = Object.prototype.hasOwnProperty.call(stagedRemarks, taskId) ? stagedRemarks[taskId] : (task.remark || '');
+                    const nextVoiceList = Object.prototype.hasOwnProperty.call(stagedVoices, taskId)
+                        ? (Array.isArray(stagedVoices[taskId]) ? stagedVoices[taskId] : [])
+                        : (task.voiceNotes || []);
+                    const serializedVoices = serializeVoiceNotesField(nextVoiceList);
+                    const completedByVal = nextDone ? (currentUser ? currentUser.name : 'Staff') : null;
+
+                    if (supabase && !String(taskId).startsWith('local-')) {
+                        const { error } = await supabase
+                            .from('lehar_tasks')
+                            .update({
+                                completed: nextDone,
+                                completed_by: completedByVal,
+                                remark: nextRemark,
+                                voice_note: serializedVoices,
+                                updated_at: Date.now()
+                            })
+                            .eq('id', taskId);
+                        if (error) throw error;
+                    }
+                    task.completed = nextDone;
+                    task.completedBy = completedByVal;
+                    task.remark = nextRemark;
+                    task.voiceNotes = nextVoiceList;
+                    task.updatedAt = Date.now();
+                }
+                stagedCheckboxes = {};
+                stagedRemarks = {};
+                stagedVoices = {};
+                buildNotificationsFromTasks();
+                renderAuthenticatedWorkspace();
+                showToast('Progress save ho gaya!', 'success');
+            } catch (err) {
+                console.error("Save error:", err);
+                showToast('Save karne mein masla aaya: ' + (err.message || err), 'error');
+            } finally {
+                saveBtn.disabled = false;
+            }
+        };
+
+        function buildFilteredStatusRows(filterType = 'all') {
+            const currentUser = usersList.find(u => u.id === loggedInUserId);
+            const scopedTasks = tasksList.filter(t => {
+                if (!isTaskInActiveDateFilter(t)) return false;
+                if (currentUser && currentUser.role !== 'ADMIN') {
+                    return t.assigneeId === currentUser.id;
+                }
+                if (activeTab && activeTab !== 'overview') {
+                    return t.assigneeId === activeTab;
+                }
+                return true;
+            });
+
+            return scopedTasks
+                .filter(t => {
+                    const done = getEffectiveDone(t);
+                    if (filterType === 'completed') return done;
+                    if (filterType === 'pending') return !done;
+                    return true;
+                })
+                .map(t => {
+                    const staff = usersList.find(u => u.id === t.assigneeId);
+                    return {
+                        id: t.id,
+                        staffName: staff ? staff.name : t.assigneeId,
+                        numberLabel: staff && staff.numberLabel ? staff.numberLabel : '',
+                        department: staff ? staff.department : '',
+                        title: t.title || '',
+                        location: t.location || '',
+                        description: t.description || '',
+                        date: t.date || '',
+                        targetLabel: t.targetLabel || '',
+                        completed: getEffectiveDone(t),
+                        remark: getEffectiveRemark(t),
+                        voiceCount: getEffectiveVoiceList(t).length
+                    };
+                });
+        }
+
+        function renderStatusSheetTableHtml(rows, filterType) {
+            if (!rows.length) {
+                return `<div class="bg-white rounded-2xl p-10 text-center text-slate-400 font-semibold">No ${escapeHTML(filterType === 'all' ? '' : filterType)} tasks found for ${escapeHTML(getActiveDateLabel())}.</div>`;
+            }
+
+            return `
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+                    <table class="status-print-table w-full text-left border-collapse text-xs sm:text-sm" style="table-layout:fixed;width:100%;">
+                        <thead>
+                            <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
+                                <th class="py-2.5 px-2.5" style="width:5%;">#</th>
+                                <th class="py-2.5 px-2.5" style="width:14%;">Staff Name</th>
+                                <th class="py-2.5 px-2.5" style="width:14%;">Department</th>
+                                <th class="py-2.5 px-2.5" style="width:38%;">Task Heading / Kaam</th>
+                                <th class="py-2.5 px-2.5" style="width:11%;">Date / Target</th>
+                                <th class="py-2.5 px-2.5" style="width:9%;">Status</th>
+                                <th class="py-2.5 px-2.5" style="width:9%;">Remarks / Voice</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            ${rows.map((r, idx) => `
+                                <tr class="align-top hover:bg-slate-50/80" style="break-inside:avoid;page-break-inside:avoid;">
+                                    <td class="py-2.5 px-2.5 font-bold text-slate-500">${idx + 1}</td>
+                                    <td class="py-2.5 px-2.5 font-extrabold text-navy-950">${escapeHTML(r.staffName)}</td>
+                                    <td class="py-2.5 px-2.5 text-slate-600 font-medium">${escapeHTML(r.department)}</td>
+                                    <td class="py-2.5 px-2.5">
+                                        <div class="font-extrabold text-navy-950">${escapeHTML(r.title)}</div>
+                                        ${r.location ? `<div class="text-xs text-slate-500 mt-0.5">${escapeHTML(r.location)}</div>` : ''}
+                                        ${r.description ? `<div dir="auto" class="urdu-text text-xs text-slate-700 mt-1">${escapeHTML(r.description)}</div>` : ''}
+                                    </td>
+                                    <td class="py-2.5 px-2.5 text-xs font-semibold text-slate-700">
+                                        <div>${escapeHTML(formatPrettyDate(r.date))}</div>
+                                        <div class="text-amber-800 font-bold mt-0.5">${escapeHTML(r.targetLabel || '6:00 PM')}</div>
+                                    </td>
+                                    <td class="py-2.5 px-2.5">
+                                        <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-extrabold ${r.completed ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${r.completed ? 'Completed' : 'Pending'}</span>
+                                    </td>
+                                    <td class="py-2.5 px-2.5 text-xs text-slate-600">
+                                        ${r.remark ? `<div dir="auto" class="urdu-text font-semibold text-navy-950">${escapeHTML(r.remark)}</div>` : '<span class="text-slate-400">—</span>'}
+                                        ${r.voiceCount > 0 ? `<div class="mt-1 text-[11px] font-bold text-sky-700">${r.voiceCount} Voice Note(s)</div>` : ''}
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        window.openStatusSheetModal = function(filterType) {
+            currentStatusSheetFilter = filterType || 'all';
+            const rows = buildFilteredStatusRows(currentStatusSheetFilter);
+            const titleMap = {
+                all: 'Total Tasks Sheet (All Tasks)',
+                completed: 'Completed Tasks Sheet',
+                pending: 'Pending Tasks Sheet'
+            };
+            document.getElementById('statusSheetModalTitle').textContent = `${titleMap[currentStatusSheetFilter] || 'Tasks Sheet'} (${rows.length})`;
+            document.getElementById('statusSheetModalSubtitle').textContent = `${dateFilterMode === 'range' ? 'Range' : 'Date'}: ${getActiveDateLabel()} • Ready to Print on One Sheet`;
+            document.getElementById('statusSheetBodyContainer').innerHTML = renderStatusSheetTableHtml(rows, currentStatusSheetFilter);
+            document.getElementById('statusSheetModal').classList.remove('hidden');
+            refreshIcons();
+        };
+
+        window.closeStatusSheetModal = function() {
+            document.getElementById('statusSheetModal').classList.add('hidden');
+        };
+
+        window.printFilteredStatusSheet = function() {
+            const rows = buildFilteredStatusRows(currentStatusSheetFilter);
+            const currentUser = usersList.find(u => u.id === loggedInUserId);
+            const labelMap = {
+                all: 'TOTAL TASKS SHEET',
+                completed: 'COMPLETED TASKS SHEET',
+                pending: 'PENDING TASKS SHEET'
+            };
+            const sheetTitle = labelMap[currentStatusSheetFilter] || 'TASKS SHEET';
+            const dateLine = `${dateFilterMode === 'range' ? 'Range' : 'Date'}: ${getActiveDateLabel()}`;
+            const userLine = `Printed By: ${currentUser ? currentUser.name : '--'}`;
+
+            const printWin = window.open('', '_blank', 'width=1024,height=768');
+            if (!printWin) {
+                showToast('Browser popup blocked hai — Print allow karein.', 'error');
+                return;
+            }
+
+            printWin.document.open();
+            printWin.document.write(`<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>${escapeHTML(sheetTitle)} — Lehar Dailywork</title>
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', 'Noto Sans Arabic', sans-serif; padding: 14px; color: #0F172A; background: #fff; font-size: 10pt; }
+        .urdu-text { font-family: 'Noto Sans Arabic', 'Inter', sans-serif; line-height: 1.55; }
+        .status-print-table { table-layout: fixed !important; width: 100% !important; border-collapse: collapse !important; }
+        .status-print-table th, .status-print-table td { padding: 6px 8px !important; font-size: 10pt !important; line-height: 1.45 !important; word-break: break-word !important; overflow-wrap: break-word !important; white-space: normal !important; }
+        .status-print-table tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+        @page { size: A4 portrait; margin: 10mm; }
+    </style>
+</head>
+<body>
+    <div style="border-bottom:2px solid #0F172A;padding-bottom:8px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+            <h1 style="font-size:16px;font-weight:800;margin:0;">LEHAR DAILYWORK — ${escapeHTML(sheetTitle)}</h1>
+            <p style="font-size:11px;color:#475569;margin:2px 0 0;">Lehar Resort & Club • Total Items: <strong>${rows.length}</strong> • Opening: 31 Dec 2026</p>
+        </div>
+        <div style="text-align:right;font-size:11px;">
+            <div style="font-weight:700;">${escapeHTML(dateLine)}</div>
+            <div style="color:#475569;">${escapeHTML(userLine)}</div>
+        </div>
+    </div>
+    ${renderStatusSheetTableHtml(rows, currentStatusSheetFilter)}
+    <div style="margin-top:28px;padding-top:12px;border-top:1px solid #94A3B8;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center;font-size:11px;break-inside:avoid;">
+        <div><div style="border-bottom:1px solid #64748B;height:32px;margin-bottom:6px;"></div><strong>Department In-Charge Signature</strong></div>
+        <div><div style="border-bottom:1px solid #64748B;height:32px;margin-bottom:6px;"></div><strong>Hassan Marri (Admin)</strong></div>
+        <div><div style="border-bottom:1px solid #64748B;height:32px;margin-bottom:6px;"></div><strong>Chairman Mir Jahangir Khan Marri</strong></div>
+    </div>
+    <script>
+        window.onload = function() {
+            setTimeout(function() { window.print(); }, 450);
+        };
+    <\/script>
+</body>
+</html>`);
+            printWin.document.close();
+        };
+
+        function renderExecutiveOverview() {
+            const container = document.getElementById('workspaceContainer');
+            const dateTasks = tasksList.filter(t => isTaskInActiveDateFilter(t));
+            const totalTasks = dateTasks.length;
+            const completedTasks = dateTasks.filter(t => getEffectiveDone(t)).length;
+            const pendingTasks = totalTasks - completedTasks;
+            const pct = totalTasks ? Math.round((completedTasks / totalTasks) * 100) : 0;
+            const staffMembers = usersList.filter(u => u.role !== 'ADMIN');
+
+            container.innerHTML = `
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border-l-4 border-gold-500 flex flex-col md:flex-row md:items-center justify-between gap-4 print-card">
+                    <div>
+                        <h2 class="scale-text-xl font-extrabold text-navy-950">Executive Overview — All Resort Departments</h2>
+                        <p class="scale-text-sm text-slate-500 mt-1">${dateFilterMode === 'range' ? 'Range' : 'Date'}: <strong class="text-navy-900">${escapeHTML(getActiveDateLabel())}</strong> • Click Total / Completed / Pending to view & print sheet</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 no-print">
+                        <button type="button" onclick="openStatusSheetModal('all')" title="Click to view & print Total tasks sheet" class="text-center px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 transition cursor-pointer">
+                            <p class="text-xs font-bold text-slate-500 uppercase">Total</p>
+                            <p class="text-xl font-extrabold text-navy-950">${totalTasks}</p>
+                        </button>
+                        <button type="button" onclick="openStatusSheetModal('completed')" title="Click to view & print Completed tasks sheet" class="text-center px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition cursor-pointer">
+                            <p class="text-xs font-bold text-emerald-700 uppercase">Completed</p>
+                            <p class="text-xl font-extrabold text-emerald-600">${completedTasks}</p>
+                        </button>
+                        <button type="button" onclick="openStatusSheetModal('pending')" title="Click to view & print Pending tasks sheet" class="text-center px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 transition cursor-pointer">
+                            <p class="text-xs font-bold text-amber-700 uppercase">Pending</p>
+                            <p class="text-xl font-extrabold text-amber-600">${pendingTasks}</p>
+                        </button>
+                        <div class="text-center px-4 py-2.5 rounded-xl bg-navy-900 text-white">
+                            <p class="text-xs font-bold text-gold-400 uppercase">Progress</p>
+                            <p class="text-xl font-extrabold">${pct}%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${staffMembers.map(member => {
+                        const mTasks = dateTasks.filter(t => t.assigneeId === member.id);
+                        const mDone = mTasks.filter(t => getEffectiveDone(t)).length;
+                        const mPct = mTasks.length ? Math.round((mDone / mTasks.length) * 100) : 0;
+                        return `
+                            <div onclick="switchWorkspaceTab('${escapeAttr(member.id)}')" class="cursor-pointer bg-white rounded-2xl p-5 shadow-sm hover:shadow-md border border-slate-200/90 hover:border-gold-500 transition flex flex-col justify-between print-card">
+                                <div>
+                                    <div class="flex items-center justify-between gap-3">
+                                        <div class="flex items-center gap-3 min-w-0">
+                                            <img src="${escapeAttr(member.avatar)}" alt="${escapeAttr(member.name)}" class="w-12 h-12 rounded-xl object-cover border-2 border-navy-900/15 shrink-0">
+                                            <div class="min-w-0">
+                                                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-navy-900 text-gold-400">Dept #${escapeHTML(member.numberLabel)}</span>
+                                                <h3 class="font-extrabold text-base text-navy-950 truncate mt-1">${escapeHTML(member.name)}</h3>
+                                                <p class="text-xs text-slate-500 truncate">${escapeHTML(member.department)}</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm font-extrabold ${mPct === 100 && mTasks.length > 0 ? 'text-emerald-600' : 'text-navy-900'}">${mDone}/${mTasks.length}</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-4">
+                                        <div class="h-full ${mPct === 100 && mTasks.length > 0 ? 'bg-emerald-500' : 'bg-gold-500'} transition-all duration-500" style="width: ${mPct}%"></div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-navy-800 no-print">
+                                    <span>Open Checklist</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4 text-gold-600"></i>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderDepartmentChecklistView(targetId, currentUser) {
+            const container = document.getElementById('workspaceContainer');
+            const deptUser = usersList.find(u => u.id === targetId);
+            const deptTasks = tasksList.filter(t => t.assigneeId === targetId && isTaskInActiveDateFilter(t));
+            const deptDone = deptTasks.filter(t => getEffectiveDone(t)).length;
+            const deptPending = deptTasks.length - deptDone;
+
+            container.innerHTML = `
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border-l-4 border-gold-500 flex flex-col lg:flex-row lg:items-center justify-between gap-4 print-card">
+                    <div class="flex items-center gap-3.5">
+                        <img src="${escapeAttr(deptUser ? deptUser.avatar : '')}" alt="${escapeAttr(deptUser ? deptUser.name : '')}" class="w-12 h-12 rounded-2xl object-cover border-2 border-navy-900/15 shrink-0">
+                        <div>
+                            <h2 class="scale-text-xl font-extrabold text-navy-950">${escapeHTML(deptUser ? deptUser.shortName : 'Department')} — ${escapeHTML(deptUser ? deptUser.department : '')}</h2>
+                            <p class="scale-text-sm text-slate-500 mt-0.5">${deptUser && deptUser.reportsTo ? `Designation: <strong class="text-slate-700">${escapeHTML(deptUser.reportsTo)}</strong> • ` : ''}${dateFilterMode === 'range' ? 'Range' : 'Date'}: <strong class="text-navy-900">${escapeHTML(getActiveDateLabel())}</strong></p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5 no-print">
+                        <button type="button" onclick="openStatusSheetModal('all')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-extrabold text-navy-950 transition">
+                            Total: ${deptTasks.length}
+                        </button>
+                        <button type="button" onclick="openStatusSheetModal('completed')" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-extrabold text-emerald-700 transition">
+                            Completed: ${deptDone}
+                        </button>
+                        <button type="button" onclick="openStatusSheetModal('pending')" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-extrabold text-amber-800 transition">
+                            Pending: ${deptPending}
+                        </button>
+                        ${currentUser.role === 'ADMIN' ? `
+                            <button type="button" onclick="openAddTaskModal('${escapeAttr(targetId)}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shadow">
+                                <i data-lucide="plus" class="w-4 h-4 text-gold-400"></i>
+                                <span>+ Add Task</span>
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    ${deptTasks.length === 0
+                        ? `<div class="col-span-full bg-white rounded-2xl p-10 text-center text-slate-400">No tasks assigned for ${escapeHTML(getActiveDateLabel())}.</div>`
+                        : deptTasks.map(task => {
+                            const isDone = getEffectiveDone(task);
+                            const isStaged = isTaskStaged(task);
+                            return `
+                                <div class="bg-white rounded-2xl p-5 shadow-sm border ${isStaged ? 'border-amber-400 ring-2 ring-amber-200' : (isDone ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200')} flex flex-col justify-between print-card">
+                                    <div>
+                                        <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-100">
+                                            <div class="min-w-0">
+                                                <h3 class="font-extrabold text-sm sm:text-base text-navy-950">${escapeHTML(task.title)}</h3>
+                                                ${task.location ? `<p class="text-xs font-semibold text-slate-500 mt-0.5">${escapeHTML(task.location)}</p>` : ''}
+                                                ${dateFilterMode === 'range' && task.date ? `<p class="text-[11px] font-bold text-navy-800 mt-0.5">Date: ${escapeHTML(formatPrettyDate(task.date))}</p>` : ''}
+                                            </div>
+                                            <div class="flex items-center gap-1.5 shrink-0">
+                                                <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">${escapeHTML(task.targetLabel || '6:00 PM')}</span>
+                                                ${currentUser.role === 'ADMIN' ? `
+                                                    <button type="button" onclick="openEditTaskModal('${escapeAttr(task.id)}')" title="Edit Task" class="no-print p-1.5 rounded-lg bg-slate-100 hover:bg-navy-900 text-slate-600 hover:text-gold-400 transition">
+                                                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                                    </button>
+                                                    <button type="button" onclick="deleteTaskItem('${escapeAttr(task.id)}')" title="Delete Task" class="no-print p-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white transition">
+                                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                                    </button>
+                                                ` : ''}
+                                            </div>
+                                        </div>
+                                        <p dir="auto" class="urdu-text text-sm text-slate-700 mt-3">${escapeHTML(task.description)}</p>
+                                        <button type="button" onclick="toggleTaskCheckbox('${escapeAttr(task.id)}', ${Boolean(task.completed)})" class="mt-4 w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border ${isDone ? 'bg-emerald-500 text-white border-emerald-500' : 'bg-slate-50 text-navy-950 border-slate-200 hover:border-navy-800'} text-xs font-extrabold transition">
+                                            <span>${isDone ? 'Completed' : 'Mark Completed'}</span>
+                                            <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
+                                        </button>
+                                        ${renderTaskRemarkVoiceBox(task)}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')
+                    }
+                </div>
+            `;
+        }
+
+        window.openEditTaskModal = function(taskId) {
+            const currentUser = usersList.find(u => u.id === loggedInUserId);
+            if (!currentUser || currentUser.role !== 'ADMIN') return;
+            const task = tasksList.find(t => t.id === String(taskId));
+            if (!task) return;
+            document.getElementById('editTaskId').value = task.id;
+            document.getElementById('editTaskTitle').value = task.title || '';
+            document.getElementById('editTaskLocation').value = task.location || '';
+            document.getElementById('editTaskDescription').value = task.description || '';
+            document.getElementById('editTaskTargetLabel').value = task.targetLabel || 'Today • 6:00 PM';
+            document.getElementById('editTaskModal').classList.remove('hidden');
+            refreshIcons();
+        };
+
+        window.closeEditTaskModal = function() {
+            document.getElementById('editTaskModal').classList.add('hidden');
+        };
+
+        window.handleUpdateTask = async function(e) {
+            e.preventDefault();
+            const currentUser = usersList.find(u => u.id === loggedInUserId);
+            if (!currentUser || currentUser.role !== 'ADMIN') return;
+            const taskId = document.getElementById('editTaskId').value;
+            const title = document.getElementById('editTaskTitle').value.trim();
+            const location = document.getElementById('editTaskLocation').value.trim();
+            const description = document.getElementById('editTaskDescription').value.trim();
+            const targetLabel = document.getElementById('editTaskTargetLabel').value.trim() || 'Today • 6:00 PM';
+            if (!taskId || !title || !description) return;
+
+            const btn = document.getElementById('submitEditTaskBtn');
+            btn.disabled = true;
+            try {
+                const updatedAt = Date.now();
+                if (supabase && !String(taskId).startsWith('local-')) {
+                    const { error } = await supabase
+                        .from('lehar_tasks')
+                        .update({
+                            title,
+                            location: location || null,
+                            description,
+                            target_label: targetLabel,
+                            updated_at: updatedAt
+                        })
+                        .eq('id', taskId);
+                    if (error) throw error;
+                }
+                const task = tasksList.find(t => t.id === String(taskId));
+                if (task) {
+                    task.title = title;
+                    task.location = location || '';
+                    task.description = description;
+                    task.targetLabel = targetLabel;
+                    task.updatedAt = updatedAt;
+                }
+                closeEditTaskModal();
+                buildNotificationsFromTasks();
+                renderAuthenticatedWorkspace();
+                showToast('Task update ho gaya!', 'success');
+            } catch (err) {
+                console.error("Edit task error:", err);
+                showToast('Task edit karne mein masla aaya: ' + (err.message || err), 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        window.deleteTaskItem = async function(taskId) {
+            const currentUser = usersList.find(u => u.id === loggedInUserId);
+            if (!currentUser || currentUser.role !== 'ADMIN') {
+                showToast('Sirf Admins task delete kar sakte hain.', 'error');
+                return;
+            }
+
+            const cleanId = String(taskId ?? '').trim();
+            const task = tasksList.find(t => String(t.id) === cleanId);
+            if (!task) {
+                showToast('Task nahi mila.', 'error');
+                return;
+            }
+
+            try {
+                if (supabase && !cleanId.startsWith('local-')) {
+                    const numericId = /^\d+$/.test(cleanId) ? Number(cleanId) : cleanId;
+                    const { error } = await supabase
+                        .from('lehar_tasks')
+                        .delete()
+                        .eq('id', numericId);
+                    if (error) throw error;
+                }
+
+                tasksList = tasksList.filter(t => String(t.id) !== cleanId);
+                delete stagedCheckboxes[cleanId];
+                delete stagedRemarks[cleanId];
+                delete stagedVoices[cleanId];
+                updateUnsavedBarUI();
+                buildNotificationsFromTasks();
+                renderAuthenticatedWorkspace();
+                showToast(`Task delete ho gaya: ${task.title}`, 'success');
+            } catch (err) {
+                console.error("Delete task error:", err);
+                showToast('Delete nahi ho saka: ' + (err && err.message ? err.message : 'Supabase DELETE policy check karein'), 'error');
+            }
+        };
+
+        window.handleDateChange = function(newDateVal) {
+            if (!newDateVal) return;
+            selectedDate = newDateVal;
+            dateFilterMode = 'single';
+            syncDateFilterControlsUI();
+            renderLoginScreen();
+            if (loggedInUserId) renderAuthenticatedWorkspace();
+        };
+
+        window.setFontScale = function(scale, btnEl) {
+            document.documentElement.style.setProperty('--app-scale', scale);
+            document.querySelectorAll('.font-scale-btn').forEach(b => {
+                b.className = 'font-scale-btn px-2.5 py-2 rounded-lg bg-white/5 text-slate-300 hover:text-white transition';
+            });
+            if (btnEl) btnEl.className = 'font-scale-btn px-2.5 py-2 rounded-lg bg-gold-500 text-navy-950 transition';
+        };
+
+        window.printDailySheet = function() {
+            const currentUser = usersList.find(u => u.id === loggedInUserId);
+            const dateLabel = `${dateFilterMode === 'range' ? 'Range' : 'Date'}: ${getActiveDateLabel()}`;
+            const userLabel = `Printed By: ${currentUser ? currentUser.name : '--'}`;
+            document.getElementById('printSheetDate').textContent = dateLabel;
+            document.getElementById('printSheetUser').textContent = userLabel;
+
+            const isInSandboxedIframe = (() => {
+                try { return window.self !== window.top; } catch (e) { return true; }
+            })();
+
+            if (!isInSandboxedIframe) {
+                try {
+                    window.print();
+                    return;
+                } catch (e) {}
+            }
+
+            const workspaceEl = document.getElementById('workspaceContainer');
+            const clone = workspaceEl.cloneNode(true);
+            clone.querySelectorAll('.no-print').forEach(el => el.remove());
+
+            const printWin = window.open('', '_blank', 'width=1024,height=768');
+            if (!printWin) {
+                try {
+                    window.print();
+                } catch (e) {
+                    showToast('Browser popup blocked hai — Print allow karein.', 'error');
+                }
+                return;
+            }
+
+            printWin.document.open();
+            printWin.document.write(`<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lehar Dailywork — Print Sheet</title>
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', 'Noto Sans Arabic', sans-serif; padding: 20px; color: #0F172A; background: #fff; }
+        .urdu-text { font-family: 'Noto Sans Arabic', 'Inter', sans-serif; line-height: 1.85; }
+        .print-card { border: 1px solid #CBD5E1 !important; box-shadow: none !important; break-inside: avoid; margin-bottom: 12px; }
+        @page { size: A4 portrait; margin: 12mm; }
+    </style>
+</head>
+<body>
+    <div style="border-bottom:2px solid #0F172A;padding-bottom:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+            <h1 style="font-size:20px;font-weight:800;margin:0;">LEHAR DAILYWORK — LEHAR RESORT & CLUB</h1>
+            <p style="font-size:12px;color:#475569;margin:2px 0 0;">Official Daily Work & Department Progress Sheet • Opening: 31 Dec 2026</p>
+        </div>
+        <div style="text-align:right;font-size:12px;">
+            <div style="font-weight:700;">${escapeHTML(dateLabel)}</div>
+            <div style="color:#475569;">${escapeHTML(userLabel)}</div>
+        </div>
+    </div>
+    <div>${clone.innerHTML}</div>
+    <div style="margin-top:40px;padding-top:16px;border-top:1px solid #94A3B8;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center;font-size:12px;">
+        <div><div style="border-bottom:1px solid #64748B;height:36px;margin-bottom:6px;"></div><strong>Department In-Charge Signature</strong></div>
+        <div><div style="border-bottom:1px solid #64748B;height:36px;margin-bottom:6px;"></div><strong>Hassan Marri (Admin)</strong></div>
+        <div><div style="border-bottom:1px solid #64748B;height:36px;margin-bottom:6px;"></div><strong>Chairman Mir Jahangir Khan Marri</strong></div>
+    </div>
+    <script>
+        window.onload = function() {
+            setTimeout(function() { window.print(); }, 450);
+        };
+    <\/script>
+</body>
+</html>`);
+            printWin.document.close();
+        };
+
+        window.openAddTaskModal = function(preselectAssigneeId = null) {
+            const currentUser = usersList.find(u => u.id === loggedInUserId);
+            if (!currentUser || currentUser.role !== 'ADMIN') {
+                showToast('Sirf Admins naya task assign kar sakte hain.', 'error');
+                return;
+            }
+            const select = document.getElementById('newTaskAssignee');
+            const assignableUsers = usersList.filter(u => u.id !== loggedInUserId || u.role !== 'ADMIN');
+            const listToShow = assignableUsers.length ? assignableUsers : usersList;
+            select.innerHTML = listToShow.map(m => `<option value="${escapeAttr(m.id)}">${escapeHTML(m.shortName)} — ${escapeHTML(m.department)}</option>`).join('');
+            if (preselectAssigneeId && listToShow.some(m => m.id === preselectAssigneeId)) {
+                select.value = preselectAssigneeId;
+            } else if (activeTab && listToShow.some(m => m.id === activeTab)) {
+                select.value = activeTab;
+            }
+            document.getElementById('newTaskDate').value = selectedDate;
+            document.getElementById('addTaskModal').classList.remove('hidden');
+            refreshIcons();
+        };
+
+        window.closeAddTaskModal = function() {
+            document.getElementById('addTaskModal').classList.add('hidden');
+        };
+
+        window.toggleScheduleModeUI = function() {
+            const mode = document.querySelector('input[name="newTaskScheduleMode"]:checked')?.value || 'single';
+            const singleWrap = document.getElementById('singleDateFieldWrap');
+            const monthInfo = document.getElementById('monthScheduleInfo');
+            const dateInput = document.getElementById('newTaskDate');
+            if (mode === 'month_dec') {
+                singleWrap.classList.add('hidden');
+                monthInfo.classList.remove('hidden');
+                dateInput.required = false;
+            } else {
+                singleWrap.classList.remove('hidden');
+                monthInfo.classList.add('hidden');
+                dateInput.required = true;
+            }
+        };
+
+        function getDec2026Dates() {
+            const dates = [];
+            for (let day = 2; day <= 30; day++) {
+                dates.push(`2026-12-${String(day).padStart(2, '0')}`);
+            }
+            return dates;
+        }
+
+        window.handleCreateNewTask = async function(e) {
+            e.preventDefault();
+            const currentUser = usersList.find(u => u.id === loggedInUserId);
+            if (!currentUser || currentUser.role !== 'ADMIN') return;
+            const assigneeId = document.getElementById('newTaskAssignee').value;
+            const title = document.getElementById('newTaskTitle').value.trim();
+            const location = document.getElementById('newTaskLocation').value.trim();
+            const description = document.getElementById('newTaskDescription').value.trim();
+            const scheduleMode = document.querySelector('input[name="newTaskScheduleMode"]:checked')?.value || 'single';
+            const targetDates = scheduleMode === 'month_dec' ? getDec2026Dates() : [document.getElementById('newTaskDate').value || selectedDate];
+            const targetLabel = scheduleMode === 'month_dec' ? '2–30 Dec 2026 • Monthly' : (document.getElementById('newTaskTargetLabel').value.trim() || 'Today • 6:00 PM');
+            if (!assigneeId || !title || !description) return;
+
+            const btn = document.getElementById('submitNewTaskBtn');
+            btn.disabled = true;
+            try {
+                const baseTs = Date.now();
+                const rows = targetDates.map((dt, idx) => ({
+                    assignee_id: assigneeId,
+                    title,
+                    location: location || null,
+                    description,
+                    task_date: dt,
+                    target_label: targetLabel,
+                    completed: false,
+                    completed_by: null,
+                    remark: '',
+                    voice_note: '',
+                    assigned_by: currentUser.name,
+                    created_at: baseTs + idx
+                }));
+                if (supabase) {
+                    const { data, error } = await supabase.from('lehar_tasks').insert(rows).select('*');
+                    if (error) throw error;
+                    (data || []).forEach(r => tasksList.push(mapTaskFromDb(r)));
+                } else {
+                    rows.forEach((r, i) => tasksList.push(mapTaskFromDb(Object.assign({ id: 'local-' + (baseTs + i) }, r))));
+                }
+
+                const assigneeUser = usersList.find(u => u.id === assigneeId);
+                if (assigneeUser && assigneeUser.role !== 'ADMIN') {
+                    activeTab = assigneeUser.id;
+                    saveDeviceSession(loggedInUserId, activeTab);
+                }
+
+                closeAddTaskModal();
+                buildNotificationsFromTasks();
+                renderAuthenticatedWorkspace();
+                showToast(`Task assign ho gaya (${assigneeUser ? assigneeUser.name : assigneeId})!`, 'success');
+            } catch (err) {
+                console.error("Add task error:", err);
+                showToast('Task assign karne mein masla aaya: ' + (err.message || err), 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        window.openManageStaffModal = function() {
+            const currentUser = usersList.find(u => u.id === loggedInUserId);
+            if (!currentUser || currentUser.role !== 'ADMIN') return;
+            renderAdminStaffManager();
+            document.getElementById('manageStaffModal').classList.remove('hidden');
+            refreshIcons();
+        };
+
+        window.closeManageStaffModal = function() {
+            document.getElementById('manageStaffModal').classList.add('hidden');
+        };
+
+        function renderAdminStaffManager() {
+            const container = document.getElementById('adminStaffListContainer');
+            container.innerHTML = usersList.map(u => {
+                const isSelf = u.id === loggedInUserId;
+                return `
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <img src="${escapeAttr(u.avatar)}" alt="${escapeAttr(u.name)}" class="w-14 h-14 rounded-2xl object-cover border-2 border-navy-900/15 shrink-0">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded ${u.role === 'ADMIN' ? 'bg-gold-500 text-navy-950' : 'bg-navy-900 text-white'}">${u.role === 'ADMIN' ? 'ADMIN' : '#' + escapeHTML(u.numberLabel)}</span>
+                                    <h4 class="font-extrabold text-sm sm:text-base text-navy-950 truncate">${escapeHTML(u.name)}</h4>
+                                </div>
+                                <p class="text-xs font-semibold text-slate-600 truncate mt-0.5">${escapeHTML(u.department)}</p>
+                                ${u.reportsTo ? `<p class="text-[11px] text-slate-400 truncate">Designation: ${escapeHTML(u.reportsTo)}</p>` : ''}
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="triggerAdminPhotoUpload('${escapeAttr(u.id)}')" class="px-3 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold flex items-center gap-1.5">
+                                <i data-lucide="camera" class="w-3.5 h-3.5 text-gold-400"></i>
+                                <span>Photo</span>
+                            </button>
+                            <button type="button" onclick="openStaffFormModal('${escapeAttr(u.id)}')" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white border border-sky-200 text-xs font-extrabold flex items-center gap-1.5 transition">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                <span>Edit</span>
+                            </button>
+                            <input type="text" id="pwdInput_${escapeAttr(u.id)}" value="${escapeAttr(u.password)}" class="w-28 px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-navy-950 focus:outline-none focus:ring-2 focus:ring-navy-800">
+                            <button type="button" onclick="saveStaffPassword('${escapeAttr(u.id)}')" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold">Save Pass</button>
+                            ${!isSelf ? `
+                                <button type="button" onclick="deleteStaffMember('${escapeAttr(u.id)}')" title="Delete Staff" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 transition">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            refreshIcons();
+        }
+
+        window.openStaffFormModal = function(userId = null) {
+            const currentUser = usersList.find(u => u.id === loggedInUserId);
+            if (!currentUser || currentUser.role !== 'ADMIN') return;
+            const titleEl = document.getElementById('staffFormModalTitle');
+            const editIdEl = document.getElementById('staffFormEditId');
+            const nameEl = document.getElementById('staffFormName');
+            const numEl = document.getElementById('staffFormNumber');
+            const deptEl = document.getElementById('staffFormDepartment');
+            const desigEl = document.getElementById('staffFormDesignation');
+            const accessEl = document.getElementById('staffFormAccess');
+            const passEl = document.getElementById('staffFormPassword');
+
+            if (userId) {
+                const u = usersList.find(item => item.id === userId);
+                if (!u) return;
+                titleEl.textContent = `Edit Staff — ${u.name}`;
+                editIdEl.value = u.id;
+                nameEl.value = u.name || '';
+                numEl.value = u.numberLabel || '';
+                deptEl.value = u.department || '';
+                desigEl.value = u.reportsTo || '';
+                accessEl.value = u.role === 'ADMIN' ? 'ADMIN' : 'STAFF';
+                passEl.value = u.password || '';
+            } else {
+                const nextNum = usersList.filter(u => u.role !== 'ADMIN').length + 1;
+                titleEl.textContent = '+ Add New Staff';
+                editIdEl.value = '';
+                nameEl.value = '';
+                numEl.value = String(nextNum);
+                deptEl.value = '';
+                desigEl.value = '';
+                accessEl.value = 'STAFF';
+                passEl.value = '';
+            }
+
+            document.getElementById('staffFormModal').classList.remove('hidden');
+            refreshIcons();
+        };
+
+        window.closeStaffFormModal = function() {
+            document.getElementById('staffFormModal').classList.add('hidden');
+        };
+
+        function slugifyStaffId(name) {
+            const base = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'staff';
+            let candidate = base;
+            let counter = 2;
+            while (usersList.some(u => u.id === candidate)) {
+                candidate = `${base}-${counter++}`;
+            }
+            return candidate;
+        }
+
+        function getInitials(name) {
+            const parts = String(name || 'ST').trim().split(/\s+/).filter(Boolean);
+            if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+
+        window.handleSaveStaffForm = async function(e) {
+            e.preventDefault();
+            const currentUser = usersList.find(u => u.id === loggedInUserId);
+            if (!currentUser || currentUser.role !== 'ADMIN') return;
+
+            const editId = document.getElementById('staffFormEditId').value.trim();
+            const name = document.getElementById('staffFormName').value.trim();
+            const numberLabelRaw = document.getElementById('staffFormNumber').value.trim();
+            const department = document.getElementById('staffFormDepartment').value.trim();
+            const designation = document.getElementById('staffFormDesignation').value.trim();
+            const role = document.getElementById('staffFormAccess').value === 'ADMIN' ? 'ADMIN' : 'STAFF';
+            const password = document.getElementById('staffFormPassword').value.trim();
+
+            if (!name || !department || !designation || password.length < 4) {
+                showToast('Tamam fields aur kam az kam 4-digit password darj karein.', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('submitStaffFormBtn');
+            btn.disabled = true;
+
+            try {
+                if (editId) {
+                    const existing = usersList.find(u => u.id === editId);
+                    if (!existing) return;
+                    const numberLabel = role === 'ADMIN' ? 'Admin' : (numberLabelRaw || existing.numberLabel || 'Staff');
+                    const shortName = role === 'ADMIN' ? name : `${numberLabel}. ${name}`;
+
+                    if (supabase) {
+                        const { error } = await supabase
+                            .from('lehar_users')
+                            .update({
+                                name,
+                                short_name: shortName,
+                                number_label: numberLabel,
+                                department,
+                                reports_to: designation,
+                                role,
+                                password
+                            })
+                            .eq('id', editId);
+                        if (error) throw error;
+                    }
+
+                    existing.name = name;
+                    existing.shortName = shortName;
+                    existing.numberLabel = numberLabel;
+                    existing.department = department;
+                    existing.reportsTo = designation;
+                    existing.role = role;
+                    existing.password = password;
+
+                    showToast(`Staff update ho gaya: ${name}`, 'success');
+                } else {
+                    const newId = slugifyStaffId(name);
+                    const staffCount = usersList.filter(u => u.role !== 'ADMIN').length;
+                    const order = role === 'ADMIN' ? 0.8 : (staffCount + 1);
+                    const numberLabel = role === 'ADMIN' ? 'Admin' : (numberLabelRaw || String(staffCount + 1));
+                    const shortName = role === 'ADMIN' ? name : `${numberLabel}. ${name}`;
+                    const initials = getInitials(name);
+                    const avatar = role === 'ADMIN'
+                        ? `https://placehold.co/160x160/0B253A/F59E0B?text=${encodeURIComponent(initials)}`
+                        : `https://placehold.co/160x160/1E3A8A/FFFFFF?text=${encodeURIComponent(initials)}`;
+
+                    const newUserObj = {
+                        id: newId,
+                        order,
+                        numberLabel,
+                        name,
+                        shortName,
+                        department,
+                        reportsTo: designation,
+                        role,
+                        password,
+                        icon: role === 'ADMIN' ? 'shield' : 'user-check',
+                        avatar
+                    };
+
+                    if (supabase) {
+                        const { error } = await supabase
+                            .from('lehar_users')
+                            .insert([mapUserToDb(newUserObj)]);
+                        if (error) throw error;
+                    }
+
+                    usersList.push(newUserObj);
+                    usersList.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+                    showToast(`Naya staff add ho gaya: ${name}`, 'success');
+                }
+
+                closeStaffFormModal();
+                renderAdminStaffManager();
+                renderLoginScreen();
+                if (loggedInUserId) renderAuthenticatedWorkspace();
+            } catch (err) {
+                console.error("Save staff error:", err);
+                showToast('Staff save karne mein masla aaya: ' + (err && err.message ? err.message : err), 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        window.deleteStaffMember = async function(userId) {
+            const currentUser = usersList.find(u => u.id === loggedInUserId);
+            if (!currentUser || currentUser.role !== 'ADMIN') return;
+            if (userId === loggedInUserId) {
+                showToast('Aap apna active Admin account delete nahi kar sakte.', 'error');
+                return;
+            }
+            const target = usersList.find(u => u.id === userId);
+            if (!target) return;
+
+            try {
+                if (supabase) {
+                    const { error } = await supabase
+                        .from('lehar_users')
+                        .delete()
+                        .eq('id', userId);
+                    if (error) throw error;
+                }
+
+                usersList = usersList.filter(u => u.id !== userId);
+                if (activeTab === userId) {
+                    activeTab = 'overview';
+                    saveDeviceSession(loggedInUserId, activeTab);
+                }
+                renderAdminStaffManager();
+                renderLoginScreen();
+                if (loggedInUserId) renderAuthenticatedWorkspace();
+                showToast(`Staff delete ho gaya: ${target.name}`, 'success');
+            } catch (err) {
+                console.error("Delete staff error:", err);
+                showToast('Staff delete nahi ho saka: ' + (err && err.message ? err.message : 'Supabase DELETE policy check karein'), 'error');
+            }
+        };
+
+        window.triggerAdminPhotoUpload = function(userId) {
+            photoTargetUserId = userId;
+            const input = document.getElementById('adminPhotoFileInput');
+            input.value = '';
+            input.click();
+        };
+
+        document.getElementById('adminPhotoFileInput').addEventListener('change', function(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file || !photoTargetUserId) return;
+            const reader = new FileReader();
+            reader.onload = async function(ev) {
+                const dataUrl = ev.target.result;
+                const targetId = photoTargetUserId;
+                photoTargetUserId = null;
+                try {
+                    if (supabase) {
+                        const { error } = await supabase.from('lehar_users').update({ avatar: dataUrl }).eq('id', targetId);
+                        if (error) throw error;
+                    }
+                    const u = usersList.find(item => item.id === targetId);
+                    if (u) u.avatar = dataUrl;
+                    syncAboutScreen();
+                    renderAdminStaffManager();
+                    renderLoginScreen();
+                    if (loggedInUserId) renderAuthenticatedWorkspace();
+                    showToast('Profile photo update ho gayi!', 'success');
+                } catch (err) {
+                    console.error("Photo upload error:", err);
+                    showToast('Photo save karne mein masla aaya: ' + (err.message || err), 'error');
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        window.saveStaffPassword = async function(userId) {
+            const input = document.getElementById(`pwdInput_${userId}`);
+            if (!input) return;
+            const newPass = input.value.trim();
+            if (newPass.length < 4) {
+                showToast('Password kam az kam 4 characters ka rakhein.', 'error');
+                return;
+            }
+            try {
+                if (supabase) {
+                    const { error } = await supabase.from('lehar_users').update({ password: newPass }).eq('id', userId);
+                    if (error) throw error;
+                }
+                const u = usersList.find(item => item.id === userId);
+                if (u) u.password = newPass;
+                showToast(`Password update ho gaya (${u ? u.name : userId})!`, 'success');
+            } catch (err) {
+                console.error("Password update error:", err);
+                showToast('Password update nahi ho saka: ' + (err.message || err), 'error');
+            }
+        };
+
+        bootPortal();
+    </script>
+</body>
+</html>
